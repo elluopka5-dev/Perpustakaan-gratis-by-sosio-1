@@ -1441,7 +1441,7 @@ $("hs1").innerHTML=books.map((b,i)=>`<button class="tc" data-i="${i}"><span clas
 $("hs2").innerHTML=[...books.keys()].map(i=>`<button class="nb" data-i="${i}"><div class="nc">${cv(books[i])}</div><b>${books[i].t}</b><small>${books[i].c}</small></button>`).join("");
 const l=books.map((b,i)=>({...b,i})).filter(b=>(cat=="Semua"||b.c==cat)&&b.t.toLowerCase().includes(q));
 $("grid").innerHTML=l.length?l.map(b=>`<button class="book" data-i="${b.i}"><div class="cover" style="background:${b.col}">${b.cover?cv(b):b.img?ci(b):(b.e||'<x-i class=ic-book></x-i>')+'<small>'+b.t.toUpperCase()+'</small>'}</div><div class="info"><h3>${b.t}</h3><span class="tag">${b.c}</span><p>${b.d}</p></div></button>`).join(""):'<div class="empty">Buku nggak ketemu</div>';
-document.querySelectorAll(".book,.tc,.nb").forEach(el=>el.onclick=()=>open(books[el.dataset.i]))}
+document.querySelectorAll(".book[data-i],.tc[data-i],.nb[data-i]").forEach(el=>el.onclick=()=>open(books[el.dataset.i]))}
 function open(b){$("me").textContent=b.e;$("mt").textContent=b.t;$("mc").textContent=b.c;$("md").textContent=b.d;cur=b;$("mb").style.display=b.read?"inline-block":"none";$("m").classList.add("show")}
 $("mx").onclick=()=>$("m").classList.remove("show");
 $("m").onclick=e=>{if(e.target==$("m"))$("m").classList.remove("show")};
