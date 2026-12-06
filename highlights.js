@@ -46,22 +46,12 @@ setInterval(()=>{if(reduced||paused||document.hidden||!track.children.length||Da
 return root}
 function go(i){const c=track.children[i];if(c)track.scrollTo({left:c.offsetLeft,behavior:reduced?'auto':'smooth'});idx=i;mark()}
 function mark(){[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===idx);d.setAttribute('aria-current',i===idx)})}
-function paint(){track.replaceChildren();dots.replaceChildren();slides.forEach((s,i)=>{const b=A.banner(s);const open=()=>openPage(s.slot);b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};b.setAttribute('aria-label',s.category+': '+s.title);if(adm)editChips(b,s);track.append(b);const d=h('button');d.type='button';d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>{last=Date.now();go(i)};dots.append(d)});track.style.scrollBehavior='auto';track.scrollLeft=(track.children[idx]||{offsetLeft:0}).offsetLeft;track.style.scrollBehavior='';mark()}
+function paint(){track.replaceChildren();dots.replaceChildren();slides.forEach((s,i)=>{const b=A.banner(s);const open=()=>openPage(s.slot);b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};b.setAttribute('aria-label',s.category+': '+s.title);track.append(b);const d=h('button');d.type='button';d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>{last=Date.now();go(i)};dots.append(d)});track.style.scrollBehavior='auto';track.scrollLeft=(track.children[idx]||{offsetLeft:0}).offsetLeft;track.style.scrollBehavior='';mark()}
 async function refresh(){let a=[];try{a=await get('highlights')}catch(e){}const now=Date.now(),by={};
 a.filter(x=>A.SLOTS.includes(x.slot)&&(!x.endAt||x.endAt>now)).sort((p,q)=>(p.order||0)-(q.order||0)).forEach(x=>{if(!by[x.slot])by[x.slot]=x});
 const order=A.SLOTS.slice().sort((p,q)=>((by[p]&&by[p].order)||A.SLOTS.indexOf(p)+1)-((by[q]&&by[q].order)||A.SLOTS.indexOf(q)+1));
 slides=order.filter(s=>!(by[s]&&by[s].hidden)).map(s=>Object.assign({},DEF[s],by[s]||{},{slot:s}));paint()}
 
-/* ===== ADMIN: ubah gambar banner langsung dari beranda ===== */
-let adm=false;const OWNER='8oiIYZwouPVP43772XpCmwo0MFW2';
-async function chkAdmin(){try{const u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser;if(!u){adm=false;return}if(u.uid===OWNER){adm=true;return}const d=await db().collection('admins').doc(u.uid).get();adm=d.exists&&d.data().active===true}catch(e){adm=false}}
-async function saveImg(s,img){const col=db().collection('highlights'),fv=firebase.firestore.FieldValue.serverTimestamp();
-if(s.id)return col.doc(s.id).set({image:img,updatedAt:fv},{merge:true});
-const d=DEF[s.slot];return col.add({slot:s.slot,category:d.category,title:d.title,desc:d.desc,cta:d.cta,image:img,order:A.SLOTS.indexOf(s.slot)+1,status:'published',publishAt:firebase.firestore.Timestamp.now(),createdAt:fv,updatedAt:fv,by:firebase.auth().currentUser.uid})}
-function editChips(b,s){const w=h('div','hled');const mk=(t,f)=>{const x=h('button',null,t);x.type='button';x.onclick=async ev=>{ev.stopPropagation();const old=t;try{x.textContent='Memproses';await f();await refresh()}catch(e){x.textContent='Gagal: '+(e.code||e.message);setTimeout(()=>x.textContent=old,2500)}};return x};
-w.append(mk('Ganti gambar',()=>new Promise((ok,no)=>{const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';i.onchange=async()=>{try{if(!i.files[0])return ok();ok(await saveImg(s,await A.toWebp(i.files[0],1200,450000)))}catch(e){no(e)}};i.click()})));
-if(s.image)w.append(mk('Pakai bawaan',()=>saveImg(s,'')));w.onclick=e=>e.stopPropagation();w.onkeydown=e=>e.stopPropagation();b.append(w)}
-function watchAuth(n){if(window.firebase&&firebase.apps&&firebase.apps.length&&db()){firebase.auth().onAuthStateChanged(()=>chkAdmin().then(paint));return}if(n<60)setTimeout(()=>watchAuth(n+1),500)}
 /* ===== HALAMAN PENUH ===== */
 const P=h('div');P.id='pxp';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-modal','true');
 const bar=h('div','pxbar'),back=h('button'),ttl=h('b'),shr=h('button',null,'Bagikan');back.innerHTML='<x-i class=ic-arrowl></x-i> Kembali';back.type=shr.type='button';back.onclick=()=>history.back();shr.hidden=true;bar.append(back,ttl,shr);
@@ -125,6 +115,6 @@ const o=new Set(opened());row('Belum kamu buka',seedPick(pool.filter(b=>!o.has(b
 if(!any)k.append(h('div','pxempty','Belum ada rekomendasi.'));W.replaceChildren(k)}
 /* ===== PASANG DI BERANDA ===== */
 function mount(n){const hi=document.getElementById('hi'),tb=document.getElementById('topbox');if(!hi||!tb){if(n<80)return setTimeout(()=>mount(n+1),250);return}
-document.querySelectorAll('#topbox h2').forEach(e=>e.remove());tb.before(build());paint();const w=()=>db()?refresh():setTimeout(w,500);w();watchAuth(0);document.addEventListener('pac:login',refresh)}
+document.querySelectorAll('#topbox h2').forEach(e=>e.remove());tb.before(build());paint();const w=()=>db()?refresh():setTimeout(w,500);w();document.addEventListener('pac:login',refresh)}
 mount(0);
 })();
