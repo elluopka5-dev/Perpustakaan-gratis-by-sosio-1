@@ -38,8 +38,8 @@ const latest=a=>a.slice().sort((x,y)=>(y.date||0)-(x.date||0));
 /* ===== CAROUSEL ===== */
 let slides=SLOTS(),idx=0,paused=false,last=0,root,track,dots,pbtn;
 function SLOTS(){return A.SLOTS.map(s=>DEF[s])}
-function build(){root=h('section','hl');root.id='pacHL';const head=h('div','hlh');head.append(h('b',null,'PERPUSPAC HIGHLIGHTS'));pbtn=h('button','hlp');pbtn.innerHTML=ICON.pause;pbtn.type='button';pbtn.setAttribute('aria-label','Jeda carousel');pbtn.onclick=()=>{paused=!paused;pbtn.innerHTML=paused?ICON.play:ICON.pause;pbtn.setAttribute('aria-label',paused?'Putar carousel':'Jeda carousel')};head.append(pbtn);
-track=h('div','hltrack');dots=h('div','hldots');root.append(head,track,dots);
+function build(){root=h('section','hl');root.id='pacHL';root.setAttribute('aria-label','PerpusPAC Highlights');root.setAttribute('aria-roledescription','carousel');pbtn=h('button','hlp');pbtn.innerHTML=ICON.pause;pbtn.type='button';pbtn.setAttribute('aria-label','Jeda carousel');pbtn.onclick=()=>{paused=!paused;pbtn.innerHTML=paused?ICON.play:ICON.pause;pbtn.setAttribute('aria-label',paused?'Putar carousel':'Jeda carousel')};
+track=h('div','hltrack');dots=h('div','hldots');const controls=h('div','hlcontrols');controls.append(dots,pbtn);root.append(track,controls);
 const touch=()=>{last=Date.now()};['pointerdown','touchstart','wheel','focusin','mouseenter'].forEach(e=>root.addEventListener(e,touch,{passive:true}));
 let raf=0;track.addEventListener('scroll',()=>{touch();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const L=track.scrollLeft;let b=0,d=1e9;[...track.children].forEach((c,i)=>{const x=Math.abs(c.offsetLeft-L);if(x<d){d=x;b=i}});if(b!==idx){idx=b;mark()}})},{passive:true});
 setInterval(()=>{if(reduced||paused||document.hidden||!track.children.length||Date.now()-last<6000)return;go((idx+1)%track.children.length)},6000);
