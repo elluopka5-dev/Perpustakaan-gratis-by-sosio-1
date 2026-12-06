@@ -1,0 +1,9 @@
+PERPUSPAC - PAKET GABUNGAN (Liquid Glass v3 + Dynamic Island)
+Ekstrak SEMUA isi zip ini langsung ke ROOT repo GitHub Pages (bukan di dalam folder), pilih timpa jika diminta.
+Backup index.html dan admin.html lama dulu.
+
+Isi: web pengguna, admin (versi terbaru dengan Smart Music Import), katalog drive-books.json, Faithfull AI (tampilan saja), CNAME, robots, sitemap.
+Tidak ada perubahan pada Firebase, rules, atau data.
+Folder backend Faithfull AI sengaja tidak disertakan (jangan diunggah ke repo publik).
+Catatan: index.html merujuk manifest.webmanifest dan icon-192.png. Jika dua file itu sudah ada di repo, biarkan; jangan dihapus.
+Setelah upload, tutup lalu buka ulang tab website agar cache terbarui.
