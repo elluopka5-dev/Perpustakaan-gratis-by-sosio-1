@@ -125,7 +125,7 @@ var h=function(){try{x.resume().then(function(){if(x.state==="running")go()})}ca
 <form id="lgf"><input id="lem" placeholder="Email admin" autocapitalize="none"><input id="lpw" type="password" placeholder="Kata sandi"><div class="err" id="lge"></div><button class="b" style="width:100%">Masuk</button></form></div>
 <div id="ap" hidden>
 <div class="w" style="display:flex;justify-content:space-between;align-items:center"><h2 style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0">Admin PAC <span class="lv" id="lvb"><span class="live"></span><span id="lvt">live</span></span></h2><button class="b g" id="out">Keluar</button></div>
-<div id="tabs"><button id="manageAdminTab" data-t="manageAdmins" hidden>Manajemen Admin</button><button data-t="ringkasan">Ringkasan</button><button data-t="users">Pengguna</button><button data-t="reads">Aktivitas</button><button data-t="novel">Koleksi novel</button><button data-t="cerita">Cerita</button><button data-t="renungan">Renungan</button><button data-t="literasi">Literasi</button><button data-t="video">Video</button><button data-t="galeri">Ayat &amp; Gambar</button><button data-t="komentar">Komentar</button><button data-t="narasi">Narasi</button><button data-t="musik">Musik Rohani</button><button data-t="konsol">Developer</button><button data-t="tentang">Tentang</button><button data-t="pengaturan">Pengaturan</button></div>
+<div id="tabs"><button id="manageAdminTab" data-t="manageAdmins" hidden>Manajemen Admin</button><button data-t="ringkasan">Ringkasan</button><button data-t="highlights">Konten &amp; Highlights</button><button data-t="users">Pengguna</button><button data-t="reads">Aktivitas</button><button data-t="novel">Koleksi novel</button><button data-t="cerita">Cerita</button><button data-t="renungan">Renungan</button><button data-t="literasi">Literasi</button><button data-t="video">Video</button><button data-t="galeri">Ayat &amp; Gambar</button><button data-t="komentar">Komentar</button><button data-t="narasi">Narasi</button><button data-t="musik">Musik Rohani</button><button data-t="konsol">Developer</button><button data-t="tentang">Tentang</button><button data-t="pengaturan">Pengaturan</button></div>
 <div class="w" id="pane"></div></div>
 <script>
 const FBCONF={apiKey:"AIzaSyAhUiU9R4XRC7PnsQWpCfqNYuxTii2XEc8",authDomain:"perpus-pac.firebaseapp.com",projectId:"perpus-pac",appId:"1:857421207675:web:13e910b989edc0774beade"};
@@ -233,7 +233,7 @@ function tentang(){
   if(!first)return;first=false;T.forEach(k=>f.elements[k].value=cur[k]||"");f.elements.media.value=/^data:/.test(m)?"":m},err))
 }
 function go(t){if(!allowed)return;if(t==="manageAdmins"&&auth.currentUser?.uid!==OWNER)return;unsub.forEach(f=>f());unsub=[];edit=null;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
- t=="manageAdmins"?manageAdmins():t=="novel"?window.PACStudio(db,auth):t=="ringkasan"?ringkasan():t=="users"?users():t=="reads"?reads():t=="narasi"?narasi():t=="musik"?musik():t=="konsol"?konsol():t=="tentang"?tentang():t=="pengaturan"?settings():t=="komentar"?komentar():t=="galeri"?galeri():content(t)}
+ t=="manageAdmins"?manageAdmins():t=="highlights"?window.PACHL(db,auth,$("pane"),f=>unsub.push(f)):t=="novel"?window.PACStudio(db,auth):t=="ringkasan"?ringkasan():t=="users"?users():t=="reads"?reads():t=="narasi"?narasi():t=="musik"?musik():t=="konsol"?konsol():t=="tentang"?tentang():t=="pengaturan"?settings():t=="komentar"?komentar():t=="galeri"?galeri():content(t)}
 const err=e=>{const m=auth.currentUser&&auth.currentUser.email;$("pane").innerHTML='<div class="c">Gagal memuat: '+esc(e.message)+'<small>Akun yang sedang login: <b>'+esc(m||"-")+'</b>. UID akun harus sesuai dengan fungsi admin() pada Firestore Rules.</small></div>'};
 function komentar(){$("pane").innerHTML="<input id='kq' placeholder='Cari komentar…'><div id='ls'></div>";
  let rows=[],q="";
@@ -540,4 +540,7 @@ function manageAdmins(){
  unsub.push(col.onSnapshot(snap=>{list.replaceChildren();snap.forEach(doc=>{if(doc.id===OWNER)return;const d=doc.data(),card=document.createElement('div');card.className='c';const title=document.createElement('b');title.textContent=doc.id;title.style.overflowWrap='anywhere';const detail=document.createElement('p');detail.textContent=d.active===true?'Administrator · Aktif':'Administrator · Nonaktif';const btn=document.createElement('button');btn.className='b g';btn.textContent=d.active===true?'Nonaktifkan':'Aktifkan kembali';btn.onclick=()=>{if(confirm('Ubah akses admin ini?'))write(doc.id,d.active!==true);};card.append(title,detail,btn);list.append(card);});},e=>{status.textContent='Gagal memuat admin: '+e.message;}));
 }
 }
-</script><script src="cover-tools.js?v=3"></script><script src="admin-studio.js?v=dynamic-1"></script></body></html>
+</script><link rel="stylesheet" href="highlights.css?v=1">
+<script src="pac-hl-shared.js?v=1"></script>
+<script src="admin-highlights.js?v=1"></script>
+<script src="cover-tools.js?v=3"></script><script src="admin-studio.js?v=dynamic-1"></script></body></html>
