@@ -3479,8 +3479,18 @@ var g=document.getElementById("akg");if(g)g.onclick=function(){window.PACSetting
 })();
 </script>
 <script src="drive-reader.js?v=3"></script>
-<script src="faithfull-config.js?v=2"></script>
-<script src="faithfull-ai.js?v=3"></script>
-<script>window.FaithfullAI.mount(window.FAITHFULL_CONFIG || {});</script>
+<script src="faithfull-config.js?v=20261206-fix1"></script>
+<script src="faithfull-ai.js?v=20261206-fix1"></script>
+<script>
+(function(){
+  const config = Object.assign({homeOnly:true}, window.FAITHFULL_CONFIG || {});
+  // Production fallback prevents an old empty config from restoring preview mode.
+  if ((!config.endpoint || !String(config.endpoint).trim()) &&
+      ['https://perpuspac.web.id','https://www.perpuspac.web.id'].includes(location.origin)) {
+    config.endpoint = 'https://faithfull-ai.elluopka5.workers.dev/api/chat';
+  }
+  window.FaithfullAI.mount(config);
+})();
+</script>
 </body>
 </html>

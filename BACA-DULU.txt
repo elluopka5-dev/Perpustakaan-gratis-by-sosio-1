@@ -2,8 +2,15 @@ PERPUSPAC - PAKET GABUNGAN (Liquid Glass v3 + Dynamic Island)
 Ekstrak SEMUA isi zip ini langsung ke ROOT repo GitHub Pages (bukan di dalam folder), pilih timpa jika diminta.
 Backup index.html dan admin.html lama dulu.
 
-Isi: web pengguna, admin (versi terbaru dengan Smart Music Import), katalog drive-books.json, Faithfull AI (tampilan saja), CNAME, robots, sitemap.
+Isi: web pengguna, admin (versi terbaru dengan Smart Music Import), katalog drive-books.json, Faithfull AI (endpoint backend Cloudflare sudah terpasang), CNAME, robots, sitemap.
 Tidak ada perubahan pada Firebase, rules, atau data.
 Folder backend Faithfull AI sengaja tidak disertakan (jangan diunggah ke repo publik).
 Catatan: index.html merujuk manifest.webmanifest dan icon-192.png. Jika dua file itu sudah ada di repo, biarkan; jangan dihapus.
 Setelah upload, tutup lalu buka ulang tab website agar cache terbarui.
+
+
+PERBAIKAN FAITHFULL AI (2026-12-06)
+Endpoint Cloudflare sudah diisi; index.html memiliki fallback endpoint produksi dan versi URL skrip baru.
+Untuk update minimal, upload index.html, faithfull-config.js, dan faithfull-ai.js ke root repo. Admin dan seluruh file lain dipertahankan. Jangan hapus sw.js, manifest, atau ikon yang telah ada.
+Jika versi lama masih tampil, buka situs lewat mode samaran; untuk PWA yang terpasang, periksa cache/service worker.
+Akses semua akun tidak diatur oleh ZIP ini: harus diatur di Cloudflare setelah pemeriksaan keamanan, moderasi, kebijakan model untuk usia sekolah, dan persetujuan pengelola.
