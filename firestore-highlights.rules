@@ -1,0 +1,23 @@
+// TAMBAHKAN di dalam: match /databases/{database}/documents { ... }
+// JANGAN timpa rules lama. Rules lama (users, komentar, dst.) tetap dipertahankan.
+
+function pacAdmin() {
+  return request.auth != null && (
+    request.auth.uid == '8oiIYZwouPVP43772XpCmwo0MFW2' ||
+    (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+     get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true));
+}
+function pacValid() {
+  let d = request.resource.data;
+  return d.title is string && d.title.size() <= 200
+    && d.status in ['draft', 'scheduled', 'published', 'archived']
+    && (!('body' in d) || (d.body is string && d.body.size() <= 400000))
+    && (!('image' in d) || (d.image is string && d.image.size() <= 460000));
+}
+function pacPublic() { return resource.data.status in ['published', 'scheduled']; }
+
+match /highlights/{id}           { allow read: if pacAdmin() || pacPublic(); allow create, update: if pacAdmin() && pacValid(); allow delete: if pacAdmin(); }
+match /devotionals/{id}          { allow read: if pacAdmin() || pacPublic(); allow create, update: if pacAdmin() && pacValid(); allow delete: if pacAdmin(); }
+match /literacy_articles/{id}    { allow read: if pacAdmin() || pacPublic(); allow create, update: if pacAdmin() && pacValid(); allow delete: if pacAdmin(); }
+match /book_recommendations/{id} { allow read: if pacAdmin() || pacPublic(); allow create, update: if pacAdmin() && pacValid(); allow delete: if pacAdmin(); }
+match /app_updates/{id}          { allow read: if pacAdmin() || pacPublic(); allow create, update: if pacAdmin() && pacValid(); allow delete: if pacAdmin(); }
