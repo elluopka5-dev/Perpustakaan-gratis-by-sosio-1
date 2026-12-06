@@ -540,7 +540,8 @@ function manageAdmins(){
  unsub.push(col.onSnapshot(snap=>{list.replaceChildren();snap.forEach(doc=>{if(doc.id===OWNER)return;const d=doc.data(),card=document.createElement('div');card.className='c';const title=document.createElement('b');title.textContent=doc.id;title.style.overflowWrap='anywhere';const detail=document.createElement('p');detail.textContent=d.active===true?'Administrator · Aktif':'Administrator · Nonaktif';const btn=document.createElement('button');btn.className='b g';btn.textContent=d.active===true?'Nonaktifkan':'Aktifkan kembali';btn.onclick=()=>{if(confirm('Ubah akses admin ini?'))write(doc.id,d.active!==true);};card.append(title,detail,btn);list.append(card);});},e=>{status.textContent='Gagal memuat admin: '+e.message;}));
 }
 }
-</script><link rel="stylesheet" href="highlights.css?v=1">
-<script src="pac-hl-shared.js?v=1"></script>
-<script src="admin-highlights.js?v=1"></script>
+</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="highlights.css?v=2">
+<script src="pac-hl-shared.js?v=2"></script>
+<script src="admin-highlights.js?v=2"></script>
 <script src="cover-tools.js?v=3"></script><script src="admin-studio.js?v=dynamic-1"></script></body></html>

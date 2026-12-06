@@ -35,7 +35,8 @@ const a=document.createElement('div');a.className='hlart';
 if(okImg(h.image)){const i=new Image();i.loading='lazy';i.alt='';i.src=h.image;i.style.objectPosition=h.imgPos||'center';i.onerror=()=>{a.innerHTML=ART[h.slot]()};a.append(i)}else a.innerHTML=(ART[h.slot]||ART.renungan)();
 const o=document.createElement('div');o.className='hlov';const t=document.createElement('div');t.className='hltx';
 const k=document.createElement('small'),ti=document.createElement('h3'),p=document.createElement('p'),c=document.createElement('span');
-k.textContent=h.category||'';ti.textContent=h.title||'';p.textContent=h.desc||'';c.className='hlcta';c.textContent=(h.cta||'Buka')+' \u203A';
+k.textContent=h.category||'';ti.textContent=h.title||'';p.textContent=h.desc||'';c.className='hlcta';c.textContent=h.cta||'Buka';c.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 t.append(k,ti,p,c);e.append(a,o,t);return e}
-window.PACHLS={okImg,san,fmt,fmtLong,wibIn,toWib,ART,DEF,SLOTS,banner,TZ};
+async function toWebp(file,maxW,maxChars){const bmp=await createImageBitmap(file);let w=Math.min(maxW,bmp.width),q=.82;for(let t=0;t<8;t++){const c=document.createElement('canvas');c.width=w;c.height=Math.max(1,Math.round(bmp.height*w/bmp.width));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);let u=c.toDataURL('image/webp',q);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/jpeg',q);if(u.length<=maxChars)return u;q=Math.max(.5,q-.1);w=Math.round(w*.85)}throw Error('Gambar terlalu besar, pilih yang lebih kecil')}
+window.PACHLS={toWebp,okImg,san,fmt,fmtLong,wibIn,toWib,ART,DEF,SLOTS,banner,TZ};
 })();
