@@ -1,6 +1,6 @@
 /* Scoped to Faithfull AI. No changes to global PerpusPAC styles. */
-#faiMascotBtn,#faiDialog{--fai-bg:#e9eef4;--fai-card:#fff;--fai-ink:#202637;--fai-muted:#586578;--fai-line:#dce2ed;--fai-ac:#1580e6;--fai-user:#dcecff; font-family:inherit;box-sizing:border-box}
-html[data-theme=dark] :is(#faiMascotBtn,#faiDialog),html:not([data-theme=light]) :is(#faiMascotBtn,#faiDialog).fai-system-dark{--fai-bg:#1b2136;--fai-card:#262e4a;--fai-ink:#f6f7ff;--fai-muted:#b4bfd3;--fai-line:#3a4466;--fai-ac:#8fc8ff;--fai-user:#2c3a5e}
+#faiMascotBtn,#faiDialog{--fai-bg:#eef5fc;--fai-card:#fff;--fai-ink:#202637;--fai-muted:#586578;--fai-line:#dce2ed;--fai-ac:#1580e6;--fai-user:#dcecff; font-family:inherit;box-sizing:border-box}
+html[data-theme=dark] :is(#faiMascotBtn,#faiDialog),html:not([data-theme=light]) :is(#faiMascotBtn,#faiDialog).fai-system-dark{--fai-bg:#0a1a2a;--fai-card:#112a43;--fai-ink:#f6f7ff;--fai-muted:#b4bfd3;--fai-line:#27425e;--fai-ac:#8fc8ff;--fai-user:#173a5c}
 #faiMascotBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:var(--fai-bottom,90px);z-index:14;width:60px;height:60px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 #faiMascotBtn[hidden]{display:none!important}#faiMascotBtn .fai-avatar{width:58px;height:58px;filter:drop-shadow(0 5px 9px #0005);animation:fai-float 7.8s ease-in-out infinite;transition:scale .4s ease}
 #faiMascotBtn:focus-visible{outline:2px solid var(--fai-ac);outline-offset:4px;border-radius:50%}#faiMascotBtn.fai-focus .fai-avatar{animation:none;scale:1.07}
