@@ -64,7 +64,7 @@ if(s.image)w.append(mk('Pakai bawaan',()=>saveImg(s,'')));w.onclick=e=>e.stopPro
 function watchAuth(n){if(window.firebase&&firebase.apps&&firebase.apps.length&&db()){firebase.auth().onAuthStateChanged(()=>chkAdmin().then(paint));return}if(n<60)setTimeout(()=>watchAuth(n+1),500)}
 /* ===== HALAMAN PENUH ===== */
 const P=h('div');P.id='pxp';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-modal','true');
-const bar=h('div','pxbar'),back=h('button');back.innerHTML='<x-i class=ic-arrowl></x-i> Kembali',ttl=h('b'),shr=h('button',null,'Bagikan');back.type=shr.type='button';back.onclick=()=>history.back();shr.hidden=true;bar.append(back,ttl,shr);
+const bar=h('div','pxbar'),back=h('button'),ttl=h('b'),shr=h('button',null,'Bagikan');back.innerHTML='<x-i class=ic-arrowl></x-i> Kembali';back.type=shr.type='button';back.onclick=()=>history.back();shr.hidden=true;bar.append(back,ttl,shr);
 const W=h('div','pxw');P.append(bar,W);let stack=[],shareText='';
 shr.onclick=()=>share(shareText);
 function openPage(kind,arg){if(!document.body.contains(P))document.body.append(P);stack.push({kind,arg});history.pushState({px:stack.length},'');view()}
