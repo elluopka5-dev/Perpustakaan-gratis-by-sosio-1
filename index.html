@@ -1398,6 +1398,9 @@ html body .hsb{background:var(--g-bg)!important;border:1px solid var(--g-bd)!imp
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="highlights.css?v=20261206-rotation1">
 <link rel="stylesheet" href="faithfull-ai.css?v=3">
+<link rel="stylesheet" href="pac-share.css?v=20261208-share1">
+<link rel="stylesheet" href="liquid-glass-upstream.css?v=20261208-lg1">
+<script defer src="liquid-glass-upstream.js?v=20261208-lg1"></script>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="pfo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb62e"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e5400b"/></linearGradient>
@@ -1574,6 +1577,7 @@ sync()})()</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="pac-share.js?v=20261208-share1"></script>
 <script>
 // EDIT DI SINI: ganti dengan buku-buku karya kamu sendiri!
 const books=[
@@ -1596,8 +1600,8 @@ $("hs1").innerHTML=books.map((b,i)=>`<button class="tc" data-i="${i}"><span clas
 $("hs2").innerHTML=[...books.keys()].slice(0,7).map(i=>`<button class="nb" data-i="${i}"><div class="nc">${cv(books[i])}</div><b>${books[i].t}</b><small>${books[i].c}</small></button>`).join("");
 const l=books.map((b,i)=>({...b,i})).filter(b=>(cat=="Semua"||b.c==cat)&&b.t.toLowerCase().includes(q));
 $("grid").innerHTML=l.length?l.map(b=>`<button class="book" data-i="${b.i}"><div class="cover" style="background:${b.col}">${b.cover?cv(b):b.img?ci(b):(b.e||'<x-i class=ic-book></x-i>')+'<small>'+b.t.toUpperCase()+'</small>'}</div><div class="info"><h3>${b.t}</h3><span class="tag">${b.c}</span><p>${b.d}</p></div></button>`).join(""):'<div class="empty">Buku nggak ketemu</div>';
-document.querySelectorAll(".book[data-i],.tc[data-i],.nb[data-i]").forEach(el=>el.onclick=()=>open(books[el.dataset.i]))}
-function open(b){$("me").textContent=b.e;$("mt").textContent=b.t;$("mc").textContent=b.c;$("md").textContent=b.d;cur=b;$("mb").style.display=b.read?"inline-block":"none";$("m").classList.add("show")}
+document.querySelectorAll(".book[data-i],.tc[data-i],.nb[data-i]").forEach(el=>el.onclick=()=>openPacBook(books[el.dataset.i]))}
+function openPacBook(b){$("me").textContent=b.e;$("mt").textContent=b.t;$("mc").textContent=b.c;$("md").textContent=b.d;cur=b;$("mb").style.display=b.read?"inline-block":"none";$("m").classList.add("show")}
 $("mx").onclick=()=>$("m").classList.remove("show");
 $("m").onclick=e=>{if(e.target==$("m"))$("m").classList.remove("show")};
 const S_daud=[
@@ -1763,7 +1767,7 @@ const AY=[{id:"ayt",name:"Alkitab Yang Terbuka (AYT)",abbr:"AYT",src:"ayt",lang:
 const EN=[{id:"BSB",name:"Berean Standard Bible (Inggris)",lang:"eng",src:"hao",abbr:"BSB"}];
 const ME=[["in-tb","Terjemahan Baru (TB)","TB"],["in-tl","Terjemahan Lama (TL)","TL"],["in-bimk","Bahasa Indonesia Masa Kini (BIMK)","BIMK"],["jv-jawa","Alkitab Bahasa Jawa 1981","JAWA"],["su-sunda","Alkitab Bahasa Sunda 1991","SUNDA"],["bbc-toba","Batak Toba","TOBA"],["sda-toraja","Toraja","TORAJA"],["alp-alune5","Janji Beluke","ALUNE"],["ms-bsm","Alkitab Berita Baik (Melayu)","BSM"],["en-kjv","King James Version (Inggris)","KJV"],["en-web","World English Bible (Inggris)","WEB"],["en-net","New English Translation (Inggris)","NET"],["en-asv","American Standard Version (Inggris)","ASV"],["en-bbe","Basic English (Inggris)","BBE"],["en-leb","Lexham English Bible (Inggris)","LEB"],["en-kj2000","King James 2000 (Inggris)","KJ2000"],["en-ylt","Young's Literal Translation (Inggris)","YLT"]]
   .map(([id,name,abbr])=>({id,name,abbr,src:"me",lang:/^en-/.test(id)?"eng":"ind"}));
-let VERS=[...AY,...ME,...EN],hasId=true,fb=false,fbErr="",sel=new Set(),cache=new Map(),flashRange=null;
+let VERS=[...AY,...ME,...EN],hasId=true,fb=false,fbErr="",sel=new Set(),cache=new Map(),flashRange=null,flashVerses=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let tmp=null;
 const ver=()=>tmp||VERS.find(v=>v.id==st.ver)||VERS[0];
@@ -1953,9 +1957,9 @@ async function show(fbk){
     h+=`<div class="bsrc">Sumber teks: ${esc(ver().name)} · ${ver().src=="me"?"alkitab.me":ver().src=="ayt"?"AYT © YLSA · ayt.co · dataset sabdacode/ayt":"Free Use Bible API (bible.helloao.org)"}</div>`;
     box.innerHTML=h;st.seen=1;st.ts=Date.now();
     st.hist=(st.hist||[]).filter(x=>!(x.b==st.b&&x.c==st.c));st.hist.unshift({b:st.b,c:st.c,v:ver().id,t:st.ts});st.hist=st.hist.slice(0,30);
-    if(flashRange){
-      const [a,z]=flashRange;flashRange=null;let first=null;
-      for(let v=a;v<=z;v++){const el=box.querySelector(`.vs[data-v="${v}"]`);if(el){el.classList.add("flash");first=first||el}}
+    if(flashRange||flashVerses){
+      const selected=flashVerses||Array.from({length:Math.min(176,flashRange[1]-flashRange[0]+1)},(_,i)=>flashRange[0]+i);flashRange=null;flashVerses=null;let first=null;
+      for(const v of selected){const el=box.querySelector(`.vs[data-v="${v}"]`);if(el){el.classList.add("flash");first=first||el}}
       if(first)setTimeout(()=>first.scrollIntoView({block:"center",behavior:"smooth"}),80);
     }
     // muat pasal berikutnya di latar belakang
@@ -2000,7 +2004,7 @@ $("bbc").onclick=async()=>{
   try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
   $("bbn").textContent="Tersalin";setTimeout(updAct,1200);
 };
-$("bbs").onclick=()=>{const t=selText();pacShare(t)};
+$("bbs").onclick=()=>{if(!sel.size)return;const a=[...sel].sort((x,y)=>x-y);pacShare(PACShare.payload('alkitab',{kitab:BK[st.b][0],pasal:st.c,ayat:a.join(','),versi:ver().id},selText()))};
 $("bba").onclick=e=>{
   const b=e.target.closest("[data-h]");if(!b)return;
   [...sel].forEach(v=>{const k=hk(st.b,st.c,v);const el=document.querySelector(`.vs[data-v="${v}"]`);
@@ -2153,6 +2157,7 @@ ra.onclick=()=>{const r=parseRef(ra.textContent);openBible(r||undefined)};
 $("bnb").onclick=()=>openBible();
 $("hbb").onclick=e=>{e.preventDefault();openBible()};
 window.PACBible={fs:v=>{st.fs=v;document.documentElement.style.setProperty("--bfs",v+"rem");save()},getFs:()=>st.fs,setVer:id=>{if(VERS.some(v=>v.id==id)){st.ver=id;st.vp=1;save()}},getVer:()=>st.ver,vers:()=>VERS.map(v=>[v.id,v.name]),open:openBible,last:()=>st.seen?{name:BK[st.b][1]+" "+st.c,ts:st.ts||0}:null,clear:()=>{st.seen=0;st.hist=[];save()}};
+PACShare.register('alkitab',async p=>{const b=BK.findIndex(x=>x[0]===p.kitab),c=Number(p.pasal);if(b<0||!Number.isInteger(c)||c<1||c>BK[b][2])return false;const verses=p.ayat.split(',').filter(x=>/^\d{1,3}$/.test(x)).map(Number).filter(x=>x>0&&x<=176);if(p.versi&&VERS.some(v=>v.id===p.versi)){st.ver=p.versi;st.vp=1;save()}flashVerses=verses.length?verses:null;await openBible({b,c});return true});
 })();
 
 // ===== DIALOG & TOAST (alert/confirm bawaan tidak jalan di APK) =====
@@ -2253,7 +2258,7 @@ WR().addEventListener("scroll",()=>{const w=WR(),mx=w.scrollHeight-w.clientHeigh
 $("rx").addEventListener("click",()=>{saveP();window.PACKom&&PACKom.stop()});
 $("wbab").onclick=()=>{const d=document.createElement("div");d.className="shs";d.innerHTML='<div class="shb"><b>Pilih bab</b><div class="wlist">'+S.map((x,k)=>`<a data-k="${k}" class="${k==ch?"on":""}">${E(x[2]||"BAB "+(k+1))} · ${E(x[0])}</a>`).join("")+'</div><button>Tutup</button></div>';d.onclick=e=>{const a=e.target.closest("a[data-k]");if(a)showCh(+a.dataset.k,0);if(a||e.target==d||e.target.tagName=="BUTTON")d.remove()};$("rd").appendChild(d)};
 $("wfav").onclick=()=>{if(!cur)return;let a=fav();a=a.includes(cur.id)?a.filter(x=>x!=cur.id):[...a,cur.id];try{localStorage.setItem(FK,JSON.stringify(a))}catch(e){}favUi();pacToast(a.includes(cur.id)?"Masuk favorit":"Dihapus dari favorit");document.dispatchEvent(new Event("pac:histchange"))};
-$("wsh").onclick=()=>pacShare(""+cur.t+(cur.sub?" ("+cur.sub+")":"")+"\nBaca di Perpustakaan Online PAC - Perguruan Advent Ciracas");
+$("wsh").onclick=()=>{if(cur&&cur.id)pacShare(PACShare.payload('cerita',{id:cur.id},(cur.h||cur.t)+(cur.sub?' — '+cur.sub:'')))};
 $("wfs").onclick=()=>{let f=1.12;try{f=+localStorage.getItem("pacRF")||1.12}catch(e){}const L=[1,1.12,1.3,1.5],n=L.find(v=>v>f+.01)||L[0];document.documentElement.style.setProperty("--rfs",n+"rem");try{localStorage.setItem("pacRF",n)}catch(e){}};
 $("wth").onclick=()=>$("rt2").click();
 const ensure=async()=>{if(cur&&cur.file&&window.PACLoad){try{$("mb").textContent="Memuat…";await PACLoad(cur)}catch(e){pacToast("Cerita belum bisa dimuat. Periksa koneksi internet.");return false}}return true};
@@ -2289,7 +2294,7 @@ function bdRender(b){
   }else bab.hidden=true;
 }
 function bdOpen(b){
-  bdB=b;cur=b;bdRender(b);BDX.classList.add("show");BDX.setAttribute("aria-hidden","false");$("bdsc").scrollTop=0;
+  if(!b||!b.id||!(b.h||b.t)){pacToast("Bacaan belum tersedia. Coba lagi.");return}bdB=b;cur=b;bdRender(b);BDX.classList.add("show");BDX.setAttribute("aria-hidden","false");$("bdsc").scrollTop=0;
   if(b.c==="Cerita Alkitab"&&b.file&&!MAP[b.id]&&window.PACLoad)PACLoad(b).then(()=>{if(bdB===b&&BDX.classList.contains("show"))bdRender(b)}).catch(()=>{})}
 function bdHide(){BDX.classList.remove("show");BDX.setAttribute("aria-hidden","true")}
 $("bdx").onclick=()=>{if(history.state&&history.state.ov=="bd")history.back();else bdHide()};
@@ -2302,9 +2307,10 @@ async function bdRead(resume,k){
 $("bdgo").onclick=()=>bdRead(true);$("bdst").onclick=()=>bdRead(false);
 $("bdbab").onclick=e=>{const a=e.target.closest(".bd-bi");if(a)bdRead(true,+a.dataset.k)};
 $("bdfv").onclick=()=>{if(!bdB||!bdB.id)return;let a=fav();a=a.includes(bdB.id)?a.filter(x=>x!=bdB.id):[...a,bdB.id];try{localStorage.setItem(FK,JSON.stringify(a))}catch(e){}bdFav();pacToast(a.includes(bdB.id)?"Masuk favorit":"Dihapus dari favorit");document.dispatchEvent(new Event("pac:histchange"))};
-$("bdsh").onclick=()=>{if(!bdB)return;const _j=(bdB.c||"").toLowerCase().includes("alkitab")?"cerita Alkitab":"buku bacaan";pacShare(`Yuk baca ${_j} berjudul "${bdB.h||bdB.t}" di Perpustakaan Online PAC! Gratis dan bisa langsung dibaca di HP:\nhttps://perpuspac.web.id`);};
+$("bdsh").onclick=()=>{if(!bdB||!bdB.id||!(bdB.h||bdB.t)){pacToast("Bacaan belum tersedia");return}pacShare(PACShare.payload('cerita',{id:bdB.id},(bdB.h||bdB.t)+(bdB.sub?' — '+bdB.sub:'')))};
+PACShare.register('cerita',p=>{const b=books.find(x=>String(x.id)===p.id&&x.t);if(!b)return false;bdOpen(b);return true});
 document.addEventListener("pac:histchange",()=>{if(BDX.classList.contains("show"))bdFav()});
-open=function(b){bdOpen(b)};
+openPacBook=function(b){bdOpen(b)};
 
 // ===== TAMPILAN BACA: lembar pengaturan + bar yang menyingkir saat menggulir =====
 (()=>{
@@ -2510,7 +2516,7 @@ renderHist();
     else if(k=="fav"){openPG("riw");setTimeout(()=>{const t=document.querySelector('#riw [data-rt="k"]');if(t)t.click()},60)}
     else if(k=="akun"){window.PACOpenProfile&&PACOpenProfile()}
     else if(k=="set")openSet();
-    else if(k=="share")window.pacShare&&pacShare("Perpustakaan Online PAC - cerita Alkitab, renungan, dan novel karya siswa Perguruan Advent Ciracas. Yuk baca bareng!");
+    else if(k=="share")window.pacShare&&pacShare(PACShare.payload("app"));
     else if(k=="about"&&window.PACAbout)PACAbout();else if(k=="about")sheet("<x-i class=ic-info></x-i> Tentang","<p style='margin:0;line-height:1.6'><b>Perpustakaan Online PAC</b><br>Perguruan Advent Ciracas<br>Disusun oleh Kelompok Sosio 1: Rafael, Alden, dan Ridho.<br><br>Berisi cerita Alkitab, renungan, literasi, novel karya siswa, video, dan Alkitab digital.</p>");
     else if(k=="out"){const t=$("lo");t&&t.click()}});
   addEventListener("popstate",e=>{if(!(e.state&&e.state.ov=="pg"))closePG(true)});
@@ -2531,7 +2537,8 @@ renderHist();
   R.addEventListener("scroll",()=>requestAnimationFrame(dots),{passive:true});
   set("ayp",()=>R.scrollBy({left:-R.clientWidth,behavior:"smooth"}));set("ayx",()=>R.scrollBy({left:R.clientWidth,behavior:"smooth"}));
   set("ays",()=>{const i=Math.round(R.scrollLeft/Math.max(1,R.clientWidth)),x=(R.children[i]||{})._d||{};
-    window.pacShare&&pacShare((x.ayat?"“"+x.ayat+"”\n- "+(x.ref||"")+"\n\n":"")+"Perpustakaan Online PAC")});
+    window.pacShare&&pacShare(PACShare.payload('galeri',{ref:x.ref||''},(x.ayat?'“'+x.ayat+'”\n'+(x.ref||''):'')))});
+  PACShare.register('galeri',p=>{const rows=[...R.children];const i=p.ref?rows.findIndex(x=>String((x._d||{}).ref||'')===p.ref):0;if(i<0)return false;openPG('ayat');requestAnimationFrame(()=>R.scrollLeft=i*R.clientWidth);return true});
   set("ayo",()=>{closePG();const b=$("bnb");if(b)b.click()});
   window.pacAyat([]);
 })();
@@ -2540,16 +2547,7 @@ renderHist();
 document.addEventListener("click",e=>{if(e.target.closest("#pfx")){const f=$("pf");f&&f.classList.remove("show")}},true);
 
 // ===== BAGIKAN + FAVORIT =====
-window.pacShare=t=>{
-  const msg=/https?:\/\//.test(t)?t:`${t}\n\nYuk baca novel, buku pengetahuan, dan cerita Alkitab gratis di Perpustakaan Online PAC:\nhttps://perpuspac.web.id`;
-  const d=document.createElement("div");d.className="shs";
-  d.innerHTML='<div class="shb"><b>Bagikan bacaan ke</b><a data-u="https://wa.me/?text="><x-i class=ic-chat></x-i> WhatsApp</a><a data-u="https://t.me/share/url?url=https%3A%2F%2Fperpuspac.web.id&text="><x-i class=ic-send></x-i> Telegram</a><a data-c="1"><x-i class=ic-copy></x-i> Salin pesan & link</a><button>Tutup</button></div>';
-  d.onclick=e=>{const a=e.target.closest("a");
-    if(a&&a.dataset.u)window.open(a.dataset.u+encodeURIComponent(msg),"_blank","noopener");
-    else if(a){try{navigator.clipboard.writeText(msg);pacToast("Pesan ajakan & link disalin")}catch(x){pacToast("Gagal menyalin")}}
-    if(a||e.target==d||e.target.tagName=="BUTTON")d.remove()};
-  document.body.appendChild(d)};
-
+// Share handler is provided by pac-share.js.
 
 // ===== GERBANG LOGIN: pengaman lokal =====
 (()=>{const au=$("au");let pr={};try{pr=JSON.parse(localStorage.getItem("pacProfile")||"{}")}catch(e){}
@@ -2838,7 +2836,7 @@ function openSettings(){
     else if(a=="cache"){Object.keys(localStorage).filter(k=>k.startsWith("pacBC:")).forEach(k=>localStorage.removeItem(k));toast("Cache Alkitab dihapus");close()}
     else if(a=="riw"){close();const t=$("riwx");t&&t.click()}
     else if(a=="about"){close();window.PACAbout&&PACAbout()}
-    else if(a=="share"){window.pacShare&&pacShare("Perpustakaan Online PAC: cerita Alkitab, renungan, dan novel karya siswa Perguruan Advent Ciracas. Yuk baca bareng!")}
+    else if(a=="share"){window.pacShare&&pacShare(PACShare.payload("app"))}
     else if(a=="upd"){toast("Memuat ulang…");try{caches&&caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(x){}setTimeout(()=>location.reload(),500)}
     else if(a=="reset"){const go=()=>{try{localStorage.removeItem("pacSet");localStorage.removeItem("pacTheme");localStorage.removeItem("pacRF")}catch(x){}C=Object.assign({glass:"auto",theme:"auto",motion:0,rfs:1.12,sfx:1,bfs:1.1,bver:"",keep:0,vol:1,autonext:1,sleep:0,rfont:"sans",rlh:1.85,ctr:0,nvn:1,just:0});apply();close();toast("Pengaturan dikembalikan")};
       window.pacConfirm?pacConfirm("Kembalikan semua pengaturan ke bawaan?",go):go()}});
@@ -3480,10 +3478,10 @@ addEventListener("popstate",function(e){if(on&&!(e.state&&e.state.ov=="tt"))shut
 var g=document.getElementById("akg");if(g)g.onclick=function(){window.PACSettings&&PACSettings()};
 })();
 </script>
-<script src="cover-tools.js?v=20261208-bulk1"></script><script src="drive-reader.js?v=20261208-bulk1"></script>
+<script src="cover-tools.js?v=20261208-bulk1"></script><script src="drive-reader.js?v=20261208-share1"></script>
 <script src="pac-hl-shared.js?v=2"></script>
 <script src="daily-content.js?v=20261206-rotation1"></script>
-<script src="highlights.js?v=20261208-bulk1"></script>
+<script src="highlights.js?v=20261208-share1"></script>
 <script src="faithfull-config.js?v=20261206-fix1"></script>
 <script src="faithfull-ai.js?v=20261206-fix1"></script>
 <script>
@@ -3497,5 +3495,6 @@ var g=document.getElementById("akg");if(g)g.onclick=function(){window.PACSetting
   window.FaithfullAI.mount(config);
 })();
 </script>
+<script>if(window.PACShare){PACShare.run();try{if(window.firebase&&firebase.apps.length)firebase.auth().onAuthStateChanged(()=>PACShare.run())}catch(e){}}</script>
 </body>
 </html>
