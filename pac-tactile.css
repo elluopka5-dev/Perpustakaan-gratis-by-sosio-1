@@ -1,0 +1,48 @@
+/* Tactile surfaces. Neumorphism.io colorLuminance/Configuration, Themesberg shadow pairs and Skeuos pressed states; see licenses. */
+:root { --pac-matte:#e8edf3;--pac-shadow-dark:#c5c9cf;--pac-shadow-light:#ffffff;--pac-bevel:#fbffff;--pac-recess:#d8dce2; }
+:root[data-theme="dark"] { --pac-matte:#172d41;--pac-shadow-dark:#0d1924;--pac-shadow-light:#1f3a52;--pac-bevel:#1a3349;--pac-recess:#152a3c; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --pac-matte:#172d41;--pac-shadow-dark:#0d1924;--pac-shadow-light:#1f3a52;--pac-bevel:#1a3349;--pac-recess:#152a3c; } }
+:root {
+  --pac-raised: 6px 6px 12px var(--pac-shadow-dark), -6px -6px 12px var(--pac-shadow-light);
+  --pac-raised-small: 3px 3px 6px var(--pac-shadow-dark), -3px -3px 6px var(--pac-shadow-light);
+  --pac-inset: inset 2px 2px 5px var(--pac-shadow-dark), inset -3px -3px 7px var(--pac-shadow-light);
+}
+/* Keep catalog cards, cover artwork, reader and app-level layout unchanged. */
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(nav.bn,.pa-cd,.pa-id,.ak-grid-btn,.lm>button,#akg,.tbtn,.pset-box,.mz-sh,.shb,.sk-cd,.sk-st,.rk-pdw,.rk-me,.stat,.lst>div) {
+  background:var(--pac-matte)!important;
+  border:1px solid var(--pac-bevel)!important;
+  box-shadow:var(--pac-raised-small)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  color:var(--ink);
+}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(.pa-cd,.pa-id,.ak-grid-btn,.lm>button,.lst>div) {border-radius:16px!important}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body nav.bn {box-shadow:var(--pac-raised)!important;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body nav.bn button {opacity:.9;min-height:44px;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body nav.bn button.on {opacity:1;font-weight:800;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body nav.bn button:active {box-shadow:var(--pac-inset);}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body nav.bn button#bnb i {filter:none;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(.ak-grid-btn,.lm>button,#akg,.tbtn):active {background:var(--pac-recess)!important;box-shadow:var(--pac-inset)!important;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(.ak-grid-btn,.lm>button) small {opacity:.85;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(.ak-grid-btn,.lm>button) i {box-shadow:var(--pac-inset);border-radius:12px;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(.pset-box,.mz-sh) :is(.seg,.pset-g,.gsw) {background:var(--pac-recess)!important;box-shadow:var(--pac-inset)!important;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #mzpill {background:#14191f!important;border-color:#2a323b!important;box-shadow:6px 6px 12px #090d12,-3px -3px 8px #27323d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #mzpill .di-ctl button {background:#232b34;box-shadow:3px 3px 6px #0c1118,-3px -3px 6px #394652;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #mzpill .di-ctl button:active {box-shadow:inset 2px 2px 5px #0c1118,inset -2px -2px 5px #394652;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #pacShareDialog .pac-share-preview {background:var(--pac-recess);box-shadow:var(--pac-inset);border:1px solid var(--pac-bevel);}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #pacShareDialog :is(a,button):not([hidden]) {background:var(--pac-matte);box-shadow:var(--pac-raised-small);border:1px solid var(--pac-bevel);border-radius:10px;}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body #pacShareDialog :is(a,button):active {box-shadow:var(--pac-inset);}
+html:root:is([data-pac-style="skeuo"],[data-pac-style="hybrid"]) body :is(nav.bn,.lm,.ak-grid-2,.pset-box,.mz-sh,#pacShareDialog) :is(a,button,input,select,textarea):focus-visible {outline:2px solid var(--ac,#2682d5)!important;outline-offset:-2px;}
+/* Editorial surfaces: text remains real, admin-managed HTML. */
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hlb {border-radius:16px;min-height:168px;aspect-ratio:2.3/1;box-shadow:0 2px 8px #0002;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hltx {width:67%;padding:14px 16px;gap:7px;text-shadow:0 1px 5px #0009;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hltx h3 {font-weight:800;font-size:clamp(1rem,4.5vw,1.5rem);line-height:1.22;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hlcta {min-height:32px;border-radius:9px;background:#ffffff25;backdrop-filter:none;-webkit-backdrop-filter:none;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hlp {width:44px;height:44px;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hlcontrols {grid-template-columns:44px minmax(0,1fr) 44px;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxhero {height:clamp(190px,48vw,310px);}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxw {max-width:700px;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxbtn:not(.pri),:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxnavitem {background:var(--pac-matte);box-shadow:var(--pac-raised-small);border:1px solid var(--pac-bevel);min-height:44px;}
+:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxbtn:not(.pri):active,:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pxp .pxnavitem:active {box-shadow:var(--pac-inset);}
+@media(max-width:360px) {:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hltx {padding:11px 12px;width:70%;} :root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL .hlb {min-height:166px;}}
+@media(prefers-reduced-motion:reduce) {:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacHL *,:root:is([data-pac-style="illustrative"],[data-pac-style="hybrid"]) #pacShareDialog * {transition-duration:0s!important;animation-duration:0s!important;}}

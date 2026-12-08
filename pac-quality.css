@@ -1,0 +1,76 @@
+/* PerpusPAC V3: shared quality rules and independent appearance presets.
+   Focus: reading content first; one accent, moderate density, restrained motion. */
+:root{--pac-focus:#1769af;--pac-muted:#465e72;--pac-action:#125fa7}
+:root[data-theme=dark]{--pac-focus:#8ecbff;--pac-muted:#b5c9dc;--pac-action:#176cb5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pac-focus:#8ecbff;--pac-muted:#b5c9dc;--pac-action:#176cb5}}
+button:not(:disabled),[role=button]:not([aria-disabled=true]),a[href],summary{cursor:pointer}
+:where(button,a[href],input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--pac-focus);outline-offset:2px}
+:where(button,input,select,textarea):disabled{cursor:not-allowed}
+:where(img,video){max-width:100%}
+.pset-box .pset-c{min-height:0;overscroll-behavior:contain}
+.pset .seg[data-k=style]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.pset .seg:is([data-k=style],[data-k=theme]) button{min-height:44px;font-size:.81rem;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.pset .seg:is([data-k=style],[data-k=theme]) button[aria-pressed=true]{font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.pset .pset-h button{min-width:44px;min-height:44px}
+.pset .srw span{min-width:0;overflow-wrap:anywhere}
+.pset .srw small{line-height:1.45}
+/* Shared navigation semantics, not a replacement for the existing nav logic. */
+html:root body nav.bn button:not(.on):not(.lgh){color:var(--ink);opacity:.83}
+html:root body nav.bn button.on{color:var(--ink);font-weight:800;opacity:1}
+html:root body nav.bn button#bnb:not(.on):not(.lgh) i{filter:none}
+/* Keep title and CTA readable; preserve all user-provided covers and images. */
+#pacHL .hltx h3{overflow-wrap:anywhere}
+#pacHL .hlp{min-width:40px;min-height:40px}
+#pacHL .hldots button{position:relative}
+#pacHL .hldots button::after{content:"";position:absolute;inset:-8px -3px}
+#pxp .pxw :is(p,li,h1,h2){overflow-wrap:anywhere}
+#pxp .pxw a{overflow-wrap:anywhere;text-decoration:underline}
+#pxp .pxbar button,#pxp .pxbtn,#pxp .pxnavitem{min-height:44px}
+#pacShareDialog [data-close]{min-width:44px;min-height:44px}
+#pacShareDialog .pac-share-box{min-width:0}
+#faiDialog .fai-compose button{background:var(--pac-action);color:#fff!important}
+.pac-editorial-art{display:none}
+:root:is([data-pac-style=illustrative],[data-pac-style=hybrid]) .pac-editorial-art{display:inline}
+/* Non-glass themes use solid reading surfaces. No effects on the image/reader document itself. */
+:root:is([data-pac-style=skeuo],[data-pac-style=illustrative],[data-pac-style=hybrid]):root{
+  --g-bg:var(--card);--g-bd:var(--bd);--g-in:0 1px 1px #0001;--g-dr:0 2px 5px #0001;--g-bl:none;--mesh:linear-gradient(var(--bg),var(--bg));
+}
+:root:is([data-pac-style=skeuo],[data-pac-style=illustrative],[data-pac-style=hybrid]) body::before{animation:none!important;background:var(--bg)!important}
+:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]):root{--bg:var(--pac-matte);--card:var(--pac-matte);--g-bg:var(--pac-matte);--g-bd:var(--pac-bevel);--g-in:inset 1px 1px 1px var(--pac-shadow-light);--g-dr:var(--pac-raised-small)}
+html:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]) body :is(.book,.kc,.tc,.rcard,.vc,.vbk,.ktile,.rc,.rwc,.bact,.bfoot,.box,.kbox,.pcb,.ctrl2 button,.hsb,#bbpv,#bbnx,.bmenu,.bsheet,.bd-mt,.pxitem,.pxnavitem,.pxbtn:not(.pri),.fai-chip,.fai-icon){background:var(--pac-matte)!important;border-color:var(--pac-bevel)!important;box-shadow:var(--pac-raised-small)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]) body :is(.search,.lin,select,.fai-compose textarea,.pxfilters input){background:var(--pac-recess)!important;box-shadow:var(--pac-inset)!important;border-color:var(--pac-bevel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]) body :is(.chip,.bact,.pcb,.ctrl2 button,.hsb,.fai-chip,.pxbtn:not(.pri)):active{box-shadow:var(--pac-inset)!important}
+html:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]) body nav.bn .lgp{background:var(--pac-recess)!important;border-color:var(--pac-bevel)!important;box-shadow:var(--pac-inset)!important}
+html:root:is([data-pac-style=skeuo],[data-pac-style=illustrative],[data-pac-style=hybrid]) body :is(.btn,#pacShareDialog .pac-share-box){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:is([data-pac-style=skeuo],[data-pac-style=illustrative],[data-pac-style=hybrid]) body .btn:not([style*="--bd"]){background:var(--pac-action)!important;color:#fff!important;box-shadow:none!important}
+/* Editorial mode: solid, quiet UI with illustrated focal points and readable typography. */
+:root[data-pac-style=illustrative]:root{--bg:#f3f0e9;--card:#fffdf8;--ink:#263c42;--bd:#d3dbd7;--ac:#21695e;--blue:#21695e;--purple:#425d67;--pink:#21695e;--pac-action:#21695e;--pac-focus:#21695e;--pac-muted:#48615e}
+:root[data-pac-style=illustrative][data-theme=dark]{--bg:#122323;--card:#1a302f;--ink:#e8f3ee;--bd:#3a5350;--ac:#89d2bd;--blue:#89d2bd;--purple:#a7c8c0;--pink:#89d2bd;--pac-action:#236d60;--pac-focus:#89d2bd;--pac-muted:#bed4cc}
+@media(prefers-color-scheme:dark){:root[data-pac-style=illustrative]:not([data-theme=light]){--bg:#122323;--card:#1a302f;--ink:#e8f3ee;--bd:#3a5350;--ac:#89d2bd;--blue:#89d2bd;--purple:#a7c8c0;--pink:#89d2bd;--pac-action:#236d60;--pac-focus:#89d2bd;--pac-muted:#bed4cc}}
+html:root[data-pac-style=illustrative] body :is(.book,.kc,.tc,.rcard,.stat,.vc,.vbk,.ktile,.rc,.rwc,.pa-id,.ak-grid-btn,.lm>button,.pa-cd,.box,.shb,.pset-box,.mz-sh,.bact,.bfoot,.kbox,.search,.lin,select,.pxitem,.pxnavitem){background:var(--card)!important;border-color:var(--bd)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:12px!important}
+html:root[data-pac-style=illustrative] body nav.bn{background:var(--card)!important;box-shadow:0 3px 12px #0002!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root[data-pac-style=illustrative] body nav.bn .lgp{background:color-mix(in srgb,var(--ac) 18%,var(--card))!important;box-shadow:none!important;border-color:var(--bd)!important}
+:root:is([data-pac-style=illustrative],[data-pac-style=hybrid]) #pacHL .hltx h3{font-family:Lora,Georgia,serif;font-weight:700}
+:root:is([data-pac-style=illustrative],[data-pac-style=hybrid]) #pxp .pxw h1{font-family:Lora,Georgia,serif}
+html:root[data-pac-style=illustrative] #faiDialog{--fai-bg:var(--bg);--fai-card:var(--card);--fai-ink:var(--ink);--fai-muted:var(--pac-muted);--fai-line:var(--bd);--fai-ac:var(--ac);--fai-user:color-mix(in srgb,var(--ac) 15%,var(--card))}
+html:root:is([data-pac-style=skeuo],[data-pac-style=hybrid]) #faiDialog{--fai-bg:var(--pac-matte);--fai-card:var(--pac-matte);--fai-ink:var(--ink);--fai-muted:var(--pac-muted);--fai-line:var(--bd);--fai-ac:var(--pac-focus);--fai-user:color-mix(in srgb,var(--ac) 13%,var(--pac-matte))}
+/* Admin uses its own light/dark toggle, not the user's reader preference. */
+body:has(#tabs){--pac-focus:#f3c979}
+body.light:has(#tabs){--pac-focus:#805512}
+body:has(#tabs) :is(.w,#pane,.hla,.studio-book,.studio-stats,.studiohead){min-width:0;overflow-wrap:anywhere}
+body:has(#tabs) :is(.b,#tabs button,.hla button){min-height:44px}
+body:has(#tabs) .hla .tabs button{flex:none}
+body:has(#tabs) .hla .rt{overflow-wrap:anywhere}
+body:has(#tabs) .hla .row{align-items:center}
+body:has(#tabs) .hla .it>div{min-width:0;overflow-wrap:anywhere}
+body:has(#tabs) .hla .it button{min-height:40px;margin:3px;max-width:100%}
+body.light:has(#tabs) :is(.cf .cb,#knsh>div,.hla .rt){background:#fff;color:#222831;border-color:#d9dce2}
+body.light:has(#tabs) .hla :is(input,textarea,select){color:#222831;border-color:#a6afb8}
+body.light:has(#tabs) .hla .pv.dark{color:#fff6dd}
+@media(max-width:360px){.pset .seg:is([data-k=style],[data-k=theme]) button{font-size:.75rem}.pset .srw{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Keep inactive Bible navigation visually distinct and preserve readable secondary text. */
+html:root body nav.bn button#bnb:not(.on):not(.lgh){color:var(--ink);opacity:.83}
+.pset .srw small{color:var(--pac-muted);opacity:1}
+:root[data-pac-style=illustrative] .pset .seg button.on{box-shadow:none!important}

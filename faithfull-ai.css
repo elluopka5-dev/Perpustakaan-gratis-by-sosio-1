@@ -13,3 +13,32 @@ html[data-theme=dark] :is(#faiMascotBtn,#faiDialog),html:not([data-theme=light])
 @media(min-width:760px){#faiDialog{inset:4vh 0;margin:auto;width:min(860px,94vw);height:92dvh;border-radius:24px;border:1px solid var(--fai-line)}.fai-body{padding:24px 36px}.fai-footer{padding:14px 36px}}
 @media(max-width:350px){.fai-suggestions{grid-template-columns:1fr}.fai-brand p{display:none}.fai-header{gap:6px;padding-left:10px;padding-right:10px}}
 @media(prefers-reduced-motion:reduce){#faiDialog,#faiMascotBtn .fai-avatar,.fai-welcome .fai-avatar,.fai-lids,.fai-pending{animation:none!important}.fai-eyes{transition:none!important}}
+
+/* Readable model output; tables scroll inside the answer rather than the page. */
+#faiDialog .fai-msg{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#faiDialog .fai-msg.user{white-space:pre-wrap;max-width:90%;}
+#faiDialog .fai-msg.ai:not(.error){background:transparent;border:0;box-shadow:none;padding:5px 2px;align-self:stretch;max-width:100%;}
+#faiDialog .fai-markdown{min-width:0;line-height:1.7;font-size:.95rem;overflow-wrap:anywhere;}
+#faiDialog .fai-markdown p{margin:0 0 .7em;}
+#faiDialog .fai-markdown h3,#faiDialog .fai-markdown h4{font-size:1.08em;line-height:1.4;margin:1em 0 .45em;color:var(--fai-ink);}
+#faiDialog .fai-markdown :is(ul,ol){margin:.5em 0 .85em;padding-left:1.5em;}
+#faiDialog .fai-markdown li+li{margin-top:.25em;}
+#faiDialog .fai-markdown blockquote{margin:.8em 0;padding:.6em .8em;border-left:3px solid var(--fai-ac);background:var(--fai-card);border-radius:0 8px 8px 0;}
+#faiDialog .fai-markdown blockquote p:last-child{margin:0;}
+#faiDialog .fai-markdown :is(pre,code){font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;background:var(--fai-card);border-radius:5px;}
+#faiDialog .fai-markdown code{padding:2px 4px;}
+#faiDialog .fai-markdown pre{max-width:100%;overflow:auto;padding:12px;white-space:pre;}
+#faiDialog .fai-markdown pre code{padding:0;}
+#faiDialog .fai-markdown a{color:var(--fai-ac);text-decoration:underline;}
+#faiDialog .fai-markdown hr{border:0;border-top:1px solid var(--fai-line);margin:1em 0;}
+#faiDialog .fai-table-wrap{max-width:100%;overflow-x:auto;margin:.8em 0;border:1px solid var(--fai-line);border-radius:8px;}
+#faiDialog .fai-markdown table{border-collapse:collapse;width:100%;font-size:.88em;}
+#faiDialog .fai-markdown :is(th,td){padding:8px 10px;vertical-align:top;text-align:left;border-bottom:1px solid var(--fai-line);min-width:70px;}
+#faiDialog .fai-markdown th{background:var(--fai-card);font-weight:700;}
+#faiDialog .fai-retry{margin-top:10px;min-height:44px;}
+#faiDialog .fai-brand h2{font-size:1rem;}
+#faiDialog .fai-brand p{line-height:1.35;}
+#faiDialog .fai-compose textarea{font-size:16px;}
+#faiDialog .fai-compose button,#faiDialog .fai-header button{min-height:44px;}
+#faiDialog .fai-body{overflow-anchor:auto;}
+@media(max-width:390px){#faiDialog .fai-header{padding-inline:10px;gap:7px;}#faiDialog .fai-header .fai-avatar{width:34px;height:34px;}#faiDialog .fai-brand p{display:none;}#faiDialog .fai-icon{padding-inline:9px;}}
