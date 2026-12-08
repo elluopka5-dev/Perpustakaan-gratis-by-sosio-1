@@ -1,44 +1,14 @@
-PERPUSPAC V3 — LIQUID GLASS + SHARING SYSTEM FIX
+PERPUSPAC V3 — KEMBALI KE DESAIN SEBELUM LIQUID GLASS GITHUB
 
-Upload 8 file berikut ke root repository dalam satu commit:
-index.html
-highlights.js
-drive-reader.js
-pac-share.js
-pac-share.css
-liquid-glass-upstream.css
-liquid-glass-upstream.js
-LICENSE-liquid-glass.txt
+Jika paket gabungan Liquid Glass & Sharing Fix sudah terpasang, cukup timpa index.html. Keempat file sharing lainnya identik. Jika belum yakin, upload semua lima file website dalam ZIP ini.
 
-Jangan hapus file lain. Jika repository telah berubah setelah kedua patch, lakukan merge dengan versi live, jangan menimpa perubahan baru.
+File liquid-glass-upstream.js dan liquid-glass-upstream.css tidak lagi dipanggil; boleh dihapus dari repository jika tidak dirujuk halaman lain. LICENSE-liquid-glass.txt boleh dipertahankan. Jangan hapus file tema Liquid Glass lama. Jangan ubah Firebase atau Cloudflare. Muat ulang halaman setelah deploy.
 
-Verifikasi penggabungan: index.html Sharing System Fix identik dengan versi Liquid Glass selain dua tag pemuatan CSS/JS Liquid Glass. Semua file pembaruan lain disalin utuh. 18 skrip JS (termasuk inline) lulus node --check. Belum dilakukan pengujian browser ulang atau pengujian produksi setelah penggabungan.
+Pemeriksaan: perbandingan index.html menunjukkan hanya dua tag pemanggil CSS dan JS Liquid Glass upstream yang berbeda; empat file sharing identik. ZIP diperiksa integritasnya. Tidak ada uji ulang langsung di Android.
 
---- PETUNJUK SHARING ---
 PERPUSPAC V3 — SHARE FIX
 Basis: pembaruan Cover Otomatis terakhir. Timpa index.html, highlights.js, drive-reader.js; tambah pac-share.js dan pac-share.css. Commit kelima file bersamaan. Jangan hapus file lain, jangan ubah Firebase Rules atau Faithfull AI.
 Perubahan: fungsi open(b) sebelumnya menimpa window.open bawaan browser, sehingga tombol share bisa membuka detail buku kosong. Kini fungsi buku bernama openPacBook; dialog share memakai tautan HTTPS asli wa.me dan t.me/share/url (bukan popup JS). Pengguna memilih penerima dan menekan Kirim sendiri. Teks ajakan disusun sesuai jenis konten, preview, salin pesan+tautan, native share jika didukung.
 Deep links: contoh https://perpuspac.web.id/?baca=cerita&id=daud ; link buku Drive memakai ID katalog; Alkitab memakai kode kitab, pasal, ayat, versi jika tersedia; renungan/literasi memakai ID, jenis sumber, tanggal WIB (untuk rotasi harian); pengumuman memakai ID; galeri memakai referensi ayat. Rute diproses setelah login. Konten dihapus/tidak dapat diakses tidak dipaksa dibuka. Jika jadwal historis diubah sehingga ID tidak cocok, link menolak penggantian artikel yang salah. Link berlaku setelah deploy. Pengaturan login, hak akses Firebase dan izin Drive tetap berlaku.
 Uji: sintaks semua inline JS dan tiga JS pembaruan, sembilan jenis pesan/URL WhatsApp dan Telegram dan dialog 360px di Chromium, dispatch ID setelah gate login dalam simulasi Node. Belum diuji perangkat Android asli, perpindahan aplikasi WA/Telegram, Firebase produksi, dan data Drive produksi. Jika Chrome belum memperbarui cache, tutup/buka situs dan muat ulang; jika masih versi lama, bersihkan cache situs tanpa menghapus data akun bila memungkinkan. Jika APK WebView memblokir tautan eksternal, buka web melalui Chrome atau sesuaikan konfigurasi APK; patch ini tidak mengubah APK native.
 Tes manual: dari Akun > Bagikan aplikasi > WA, pastikan pesan ajakan terisi. Pilih cerita Daud > Bagikan, buka link di tab baru, login bila perlu, cek detail Daud. Pilih beberapa ayat, bagikan dan cek pasal yang dibuka. Bagikan renungan/literasi dan buka lagi sesudah pergantian hari. Pastikan penerima tidak mendapat token atau data pribadi. Jangan hapus data lama.
-
---- PETUNJUK LIQUID GLASS ---
-PerpusPAC V3 — Liquid Glass React (adaptasi sumber asli)
-
-Sumber: https://github.com/rdev/liquid-glass-react
-ZIP commit ac48eab18d1f7f444ae30002d240cae29c863a21, package 1.1.1.
-MIT, Max Rovensky; sertakan LICENSE-liquid-glass.txt.
-
-UPLOAD 4 FILE KE ROOT REPOSITORY:
-index.html (berdasarkan pembaruan Sharing System Fix terakhir)
-liquid-glass-upstream.js
-liquid-glass-upstream.css
-LICENSE-liquid-glass.txt
-Jangan hapus file lama lain. Tidak perlu npm/React/Firebase/API baru.
-Jika index.html di GitHub sudah mengalami perubahan setelah ZIP Sharing System Fix,
-lebih aman tambahkan dua tag link/script dari index.html paket ini ke head index.html live,
-bukan menimpa perubahan baru tersebut.
-
-Penerapan: displacement map asli, SVG filter RGB & edge mask asli, parameter default dan button dari README, blur/saturation, dua lapisan border, hover dan rumus elastisitas upstream. Mode standard dipakai (shader tidak diaktifkan; upstream menyatakan kurang stabil). Adaptasi DOM mengganti pembungkus React, tanpa mengganti konten atau handler. Transform elastis diterapkan pada lapisan visual agar posisi dan fungsi drag navigasi tetap. Dynamic Island mempertahankan tint gelapnya. Komponen kompatibel: nav bawah, Dynamic Island, tombol tema/pengaturan, profil/statistik/menu akun, panel berbagi/modal, tombol Alkitab dan beberapa kontrol yang sudah ada. Daftar buku besar, input, layar penuh, dan admin tidak diubah untuk menghindari efek bertumpuk dan masalah performa. Tidak ada fitur tambahan.
-
-Uji: node --check, Chromium desktop headless simulasi 360 px, filter SVG terpasang, interaksi navigasi/akun/share, perubahan tema, ukuran panel. Bukan pengujian website produksi, Android fisik, Safari atau Firefox. Safari dan Firefox hanya mendukung sebagian efek sesuai README; tanpa backdrop-filter, tampilan lama tetap digunakan. Tidak ada perubahan kode backend, autentikasi, database, konten atau sharing.
