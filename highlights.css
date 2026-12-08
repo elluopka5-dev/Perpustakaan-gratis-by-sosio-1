@@ -69,3 +69,8 @@ body.px-open #faiMascotBtn{display:none!important}
 .pxbar button x-i{width:1em;height:1em}.hlp{display:grid;place-items:center;padding:0}
 .hlcta{display:inline-flex;align-items:center;gap:6px}
 .pxpin{letter-spacing:.1em}
+
+/* Navigasi arsip dan publikasi sekolah */
+.pxcontentnav{display:grid;gap:10px;margin:24px 0 8px;padding:0}.pxnavitem{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:17px;padding:15px;color:var(--ink);font:inherit;cursor:pointer}.pxnavitem b,.pxnavitem small{display:block}.pxnavitem small{font-size:.77rem;opacity:.74;margin-top:4px}.pxarrow{font-size:1.5rem;color:var(--px);flex:none}.pxfilters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.pxfilters input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;min-width:0;max-width:100%}.pxfilters input[type=search]{flex:1 1 160px}.pxfilters input[type=date]{flex:1 1 120px}.pxthumb{position:relative;width:72px;height:58px;border-radius:9px;overflow:hidden;flex:none;background:var(--card)}.pxthumb img,.pxthumb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pxitem>div:not(.pxthumb){flex:1;min-width:0;overflow-wrap:anywhere}.pxitem b{line-height:1.4}.pxcontentnav button:focus-visible,.pxitem:focus-visible{outline:2px solid var(--px);outline-offset:2px}
+
+.pxnotice{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--px) 10%,transparent);font-size:.87rem!important}
