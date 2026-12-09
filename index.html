@@ -2632,7 +2632,7 @@ const FBCONF={apiKey:"AIzaSyAhUiU9R4XRC7PnsQWpCfqNYuxTii2XEc8",authDomain:"perpu
 
   try{db.enablePersistence({synchronizeTabs:false}).catch(()=>{})}catch(e){}
   window.PACFB=1;window.PACDB=db;
-  const subV=()=>{const u=(localStorage.getItem("pacUser")||"").toLowerCase().replace(/[^a-z0-9_.-]/g,"_");if(!u)return;db.collection("verified").doc(u).onSnapshot(d=>{window.PACVerified=d.exists;window.PACRole=d.exists&&d.data().role||"";document.dispatchEvent(new Event("pac:verif"))},()=>{})};
+  let verifiedUn=null;const subV=()=>{if(verifiedUn){verifiedUn();verifiedUn=null}const u=(localStorage.getItem("pacUser")||"").toLowerCase().replace(/[^a-z0-9_.-]/g,"_");if(!u)return;verifiedUn=db.collection("verified").doc(u).onSnapshot(d=>{window.PACVerified=d.exists;window.PACRole=d.exists&&d.data().role||"";document.dispatchEvent(new Event("pac:verif"))},()=>{})};
   subV();document.addEventListener("pac:login",subV);
   window.PACParse=t=>{const o=[];let c=null;String(t).split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;
     if(l.startsWith("## ")){c=[l.slice(3).trim(),[],"BAB "+(o.length+1)];o.push(c)}else{if(!c){c=["Cerita",[],"BAB 1"];o.push(c)}c[1].push(l)}});return o.filter(x=>x[1].length)};
@@ -2671,6 +2671,7 @@ const FBCONF={apiKey:"AIzaSyAhUiU9R4XRC7PnsQWpCfqNYuxTii2XEc8",authDomain:"perpu
    const keep=(el,k)=>{if(el&&el.dataset[k]==null)el.dataset[k]=el.innerHTML};
    const setTxt=(el,k,v,asText)=>{if(!el)return;keep(el,k);if(v){if(asText)el.textContent=v;else el.innerHTML=v}else el.innerHTML=el.dataset[k]};
    const applyCfg=d=>{const c=d.exists?d.data():{};
+    const revision=c.cmsRevision||{},previous=window.PACCmsRevision||{};const changed=Object.keys(revision).filter(k=>{const a=revision[k],b=previous[k];return (a?.seconds!==b?.seconds||a?.nanoseconds!==b?.nanoseconds)});if(!d.metadata?.fromCache&&!d.metadata?.hasPendingWrites){window.PACCmsRevision=revision;if(changed.length)document.dispatchEvent(new CustomEvent('pac:cms-revision',{detail:changed}))}
     window.PACCfg=c;window.PACInfo&&PACInfo(c);
     // pengumuman
     let b=document.getElementById("pbn");
@@ -2690,7 +2691,7 @@ const FBCONF={apiKey:"AIzaSyAhUiU9R4XRC7PnsQWpCfqNYuxTii2XEc8",authDomain:"perpu
     if(/^#[0-9a-f]{3,8}$/i.test(c.aksen||""))root.style.setProperty("--pink",c.aksen);else root.style.removeProperty("--pink");
    };
    const cfgRef=db.collection("pengaturan").doc("umum");
-   cfgRef.onSnapshot(applyCfg,()=>{});
+   cfgRef.onSnapshot({includeMetadataChanges:true},applyCfg,()=>{});
    const pull=()=>cfgRef.get({source:"server"}).then(applyCfg).catch(()=>{});
    document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});addEventListener("online",pull);
    setInterval(()=>{if(!document.hidden)pull()},30000);
@@ -3479,10 +3480,10 @@ addEventListener("popstate",function(e){if(on&&!(e.state&&e.state.ov=="tt"))shut
 var g=document.getElementById("akg");if(g)g.onclick=function(){window.PACSettings&&PACSettings()};
 })();
 </script>
-<script src="cover-tools.js?v=20261208-bulk1"></script><script src="drive-reader.js?v=20261209-v3"></script>
+<script src="cover-tools.js?v=20261208-bulk1"></script><script src="drive-reader.js?v=20261209-live1"></script>
 <script src="pac-hl-shared.js?v=2"></script>
 <script src="daily-content.js?v=20261206-rotation1"></script>
-<script src="highlights.js?v=20261209-v3"></script>
+<script src="highlights.js?v=20261209-live1"></script>
 <script src="faithfull-config.js?v=20261206-fix1"></script>
 <script src="faithfull-ai.js?v=20261209-v3"></script>
 <script>

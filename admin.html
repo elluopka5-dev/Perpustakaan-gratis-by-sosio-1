@@ -149,7 +149,7 @@ const gone=(el,fn)=>{if(el){el.classList.add("bye");setTimeout(fn,280)}else fn()
 const ask=(m,ok,yes)=>{const d=document.createElement("div");d.className="cf";d.innerHTML='<div class="cb"><p></p><div class="row" style="justify-content:center"><button class="b r" data-y></button><button class="b g" data-n>Batal</button></div></div>';d.querySelector("p").textContent=m;d.querySelector("[data-y]").textContent=yes||"Ya, hapus";d.onclick=e=>{const b=e.target.closest("button");if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.y!=null)ok()};document.body.appendChild(d)};
 const OWNER="8oiIYZwouPVP43772XpCmwo0MFW2";
 let roleWatch=null, authEpoch=0, allowed=false;
-function setAdminAccess(ok,u,message){const changed=allowed!==ok;allowed=ok;$("lg").hidden=ok;$("ap").hidden=!ok;$("manageAdminTab").hidden=!ok||u?.uid!==OWNER;if(ok){if(changed)go("ringkasan");}else{unsub.forEach(f=>f());unsub=[];$("pane").replaceChildren();$("lge").textContent=message||"";}}
+function setAdminAccess(ok,u,message){const changed=allowed!==ok;allowed=ok;$("lg").hidden=ok;$("ap").hidden=!ok;$("manageAdminTab").hidden=!ok||u?.uid!==OWNER;if(changed)document.dispatchEvent(new CustomEvent("pac:adminaccess",{detail:ok}));if(ok){if(changed)go("ringkasan");}else{unsub.forEach(f=>f());unsub=[];$("pane").replaceChildren();$("lge").textContent=message||"";}}
 auth.onAuthStateChanged(u=>{const epoch=++authEpoch;if(roleWatch)roleWatch();roleWatch=null;setAdminAccess(false,u,u?"Memeriksa akses…":"");if(!u)return;if(u.uid===OWNER){setAdminAccess(true,u);return;}roleWatch=db.collection("admins").doc(u.uid).onSnapshot({includeMetadataChanges:true},snap=>{if(epoch!==authEpoch)return;const d=snap.data();setAdminAccess(!snap.metadata.fromCache&&d?.active===true&&d?.role==="admin",u,"Akses admin belum aktif atau koneksi belum tersedia.");},()=>{if(epoch===authEpoch)setAdminAccess(false,u,"Gagal memeriksa akses admin.");});});
 window.PACAdminAllowed=()=>allowed;
 
@@ -233,7 +233,7 @@ function tentang(){
   if(!first)return;first=false;T.forEach(k=>f.elements[k].value=cur[k]||"");f.elements.media.value=/^data:/.test(m)?"":m},err))
 }
 function go(t){if(!allowed)return;if(t==="manageAdmins"&&auth.currentUser?.uid!==OWNER)return;unsub.forEach(f=>f());unsub=[];edit=null;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
- t=="manageAdmins"?manageAdmins():t=="highlights"?window.PACHL(db,auth,$("pane"),f=>unsub.push(f)):t=="novel"?window.PACStudio(db,auth):t=="ringkasan"?ringkasan():t=="users"?users():t=="reads"?reads():t=="narasi"?narasi():t=="musik"?musik():t=="konsol"?konsol():t=="tentang"?tentang():t=="pengaturan"?settings():t=="komentar"?komentar():t=="galeri"?galeri():content(t)}
+ t=="manageAdmins"?manageAdmins():t=="highlights"?window.PACHL(db,auth,$("pane"),f=>unsub.push(f)):t=="novel"?window.PACStudio(db,auth,f=>unsub.push(f)):t=="ringkasan"?ringkasan():t=="users"?users():t=="reads"?reads():t=="narasi"?narasi():t=="musik"?musik():t=="konsol"?konsol():t=="tentang"?tentang():t=="pengaturan"?settings():t=="komentar"?komentar():t=="galeri"?galeri():content(t)}
 const err=e=>{const m=auth.currentUser&&auth.currentUser.email;$("pane").innerHTML='<div class="c">Gagal memuat: '+esc(e.message)+'<small>Akun yang sedang login: <b>'+esc(m||"-")+'</b>. UID akun harus sesuai dengan fungsi admin() pada Firestore Rules.</small></div>'};
 function komentar(){$("pane").innerHTML="<input id='kq' placeholder='Cari komentar…'><div id='ls'></div>";
  let rows=[],q="";
@@ -375,17 +375,11 @@ function content(t){const C=COL[t];
  unsub.push(db.collection(t).onSnapshot(sn=>{ds=sn.docs.sort((a,b)=>(b.data().updated?.seconds||0)-(a.data().updated?.seconds||0));draw()},err))}
 
 
-/* ===== status live / no live ===== */
-{let fc=false,tm=null;
- let was=navigator.onLine,hid=0;
- const net=()=>{const on=navigator.onLine&&!fc,b=$("lvb"),bar=$("offbar");if(b)b.classList.toggle("off",!on);const t=$("lvt");if(t)t.textContent=on?"live":"no live";
-  clearTimeout(hid);document.body.classList.toggle("off2",!on);
-  if(!on){bar.textContent="Offline · admin tidak menerima data dari server. Perubahan belum bisa disimpan.";bar.classList.remove("ok");document.body.classList.add("offl")}
-  else if(!was){bar.textContent="Kembali online · data live lagi";bar.classList.add("ok");document.body.classList.add("offl");hid=setTimeout(()=>{document.body.classList.remove("offl");bar.classList.remove("ok")},3000)}
-  else document.body.classList.remove("offl");
-  was=on};
- addEventListener("online",net);addEventListener("offline",net);net();
- try{db.collection("pengaturan").doc("umum").onSnapshot({includeMetadataChanges:true},d=>{clearTimeout(tm);if(d.metadata.fromCache){tm=setTimeout(()=>{fc=true;net()},3500)}else{fc=false;net()}},()=>{})}catch(e){}}
+/* ===== status koneksi: server confirmation, bukan hanya navigator.onLine ===== */
+{let stop=null,state='connecting',last=0;
+ const render=()=>{const on=navigator.onLine&&state==='live',b=$("lvb"),bar=$("offbar");b.classList.toggle('off',!on);$("lvt").textContent=on?'live':!navigator.onLine?'offline':state==='error'?'sync gagal':'menyambungkan';b.title=last?'Server dikonfirmasi '+new Date(last).toLocaleTimeString('id-ID'):'Belum dikonfirmasi server';document.body.classList.toggle('off2',allowed&&!on);document.body.classList.toggle('offl',allowed&&!on);bar.classList.remove('ok');bar.textContent=!navigator.onLine?'Offline · perubahan memerlukan koneksi internet.':state==='error'?'Sinkronisasi gagal · cek izin Firestore atau buka ulang admin.':'Menunggu konfirmasi Firebase…';};
+ const attach=()=>{if(stop){stop();stop=null}state='connecting';render();if(!allowed)return;try{stop=db.collection('pengaturan').doc('umum').onSnapshot({includeMetadataChanges:true},d=>{state=d.metadata.fromCache?'connecting':'live';if(state==='live')last=Date.now();render()},()=>{state='error';render()})}catch(e){state='error';render()}};
+ document.addEventListener('pac:adminaccess',attach);addEventListener('online',attach);addEventListener('offline',()=>{state='connecting';render()});if(allowed)attach();else render();}
 /* ===== MUSIK ROHANI ===== */
 /* ===== NARASI CERITA ===== */
 const NR_MAX=12*1024*1024,BUILTIN=[{"id": "daud", "t": "Daud dan Goliat", "ch": ["Awal Cerita", "Daud datang ke perkemahan Israel", "Daud berani menghadapi Goliat", "Pertarungan Daud melawan Goliat", "Bangsa Israel memperoleh kemenangan", "Pesan moral"]}, {"id": "nuh", "t": "Nuh dan Bahtera", "ch": ["Awal Cerita", "Nuh, orang yang hidup benar di hadapan Tuhan", "Nuh membangun bahtera", "Nuh dan keluarganya masuk ke dalam bahtera", "Air bah menutupi bumi", "Tuhan mengingat Nuh", "Nuh keluar dari bahtera", "Pelangi sebagai tanda perjanjian Tuhan", "Pesan moral"]}, {"id": "kel", "t": "Kelahiran Tuhan Yesus Kristus", "ch": ["PENGANTAR · Pengantar", "BAB 1 · Janji Tuhan sebelum kelahiran Yesus", "BAB 2 · Malaikat Gabriel memberitakan kelahiran Yohanes Pembaptis", "BAB 3 · Malaikat Gabriel memberitakan kelahiran Yesus kepada Maria", "BAB 4 · Maria mengunjungi Elisabet", "BAB 5 · Kelahiran Yohanes Pembaptis", "BAB 6 · Yusuf mengetahui bahwa Maria mengandung", "BAB 7 · Perintah sensus dan perjalanan Maria serta Yusuf ke Betlehem", "BAB 8 · Tuhan Yesus Kristus dilahirkan di Betlehem", "BAB 9 · Malaikat memberitakan kelahiran Yesus kepada para gembala", "BAB 10 · Yesus disunat dan diberi nama", "BAB 11 · Simeon melihat Sang Juruselamat", "BAB 12 · Hana bersyukur karena melihat Yesus", "BAB 13 · Orang-orang Majus datang mencari Yesus", "BAB 14 · Yusuf membawa Yesus dan Maria melarikan diri ke Mesir", "BAB 15 · Perintah Raja Herodes dan pembunuhan anak-anak di Betlehem", "BAB 16 · Keluarga Yesus kembali dari Mesir", "BAB 17 · Yesus bertumbuh di Nazaret", "BAB 18 · Makna kelahiran Tuhan Yesus Kristus", "KESIMPULAN · Kesimpulan"]}, {"id": "yus", "t": "Yusuf dan Jubah Berwarna-warni", "ch": ["PENGANTAR · Pengantar", "BAB 1 · Keluarga Yakub dan Yusuf", "BAB 2 · Yusuf mendapatkan mimpi", "BAB 3 · Yusuf diutus menemui saudara-saudaranya", "BAB 4 · Saudara-saudara Yusuf merencanakan kejahatan", "BAB 5 · Yusuf dijual ke Mesir", "BAB 6 · Yusuf bekerja di rumah Potifar", "BAB 7 · Yusuf difitnah oleh istri Potifar", "BAB 8 · Yusuf dipercaya di dalam penjara", "BAB 9 · Yusuf menafsirkan mimpi juru minuman dan juru roti", "BAB 10 · Firaun mendapatkan mimpi yang membingungkan", "BAB 11 · Yusuf menafsirkan mimpi Firaun", "BAB 12 · Yusuf diangkat menjadi penguasa di Mesir", "BAB 13 · Kelaparan melanda Mesir dan negeri-negeri sekitarnya", "BAB 14 · Yusuf menguji saudara-saudaranya", "BAB 15 · Saudara-saudara Yusuf kembali ke Mesir bersama Benyamin", "BAB 16 · Piala perak Yusuf ditemukan dalam karung Benyamin", "BAB 17 · Yusuf memperkenalkan dirinya kepada saudara-saudaranya", "BAB 18 · Yakub mengetahui bahwa Yusuf masih hidup", "BAB 19 · Yakub dan seluruh keluarganya pindah ke Mesir", "BAB 20 · Yakub memberkati anak-anak Yusuf", "BAB 21 · Yakub memberkati anak-anaknya sebelum meninggal", "BAB 22 · Yusuf mengampuni saudara-saudaranya", "BAB 23 · Yusuf meninggal di Mesir", "REFLEKSI · Pesan moral"]}];
@@ -542,6 +536,6 @@ function manageAdmins(){
 }
 </script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="highlights.css?v=20261206-rotation1">
-<script src="pac-hl-shared.js?v=20261209-restore-original"></script>
-<script src="admin-highlights.js?v=20261206-rotation1"></script>
-<script src="cover-tools.js?v=20261208-bulk1"></script><script src="admin-studio.js?v=20261208-bulk1"></script></body></html>
+<script src="pac-hl-shared.js?v=2"></script>
+<script src="admin-highlights.js?v=20261209-live1"></script>
+<script src="cover-tools.js?v=20261208-bulk1"></script><script src="admin-studio.js?v=20261209-live1"></script></body></html>
