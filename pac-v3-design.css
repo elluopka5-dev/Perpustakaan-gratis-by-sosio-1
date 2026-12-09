@@ -1,0 +1,219 @@
+/*
+  PerpusPAC V3 design patch: modern skeuomorphism + poster ilustratif.
+  Dimuat lewat satu <link>. Semua aturan hanya aktif bila <html> punya kelas "sk3" (Pengaturan > Gaya tampilan > Skeuomorphism).
+  Hapus link itu untuk menghapus gaya ini sepenuhnya.
+  Tidak mengubah markup, event handler, Firebase, atau data.
+
+  Sumber upstream yang benar-benar dipakai:
+  - Neumorphism.io (adamgiebl/neumorphism, BSD-3-Clause): pasangan bayangan terang/gelap,
+    arah cahaya kiri atas, gradient convex. Hanya algoritmanya, tanpa kode React.
+  - Themesberg neumorphism-ui-bootstrap (MIT): pola bayangan raised/inset untuk tombol dan input.
+  - IRA Design (ira-design/ira-illustrations, MIT): bg5, bg8, bg13, bg15 diolah menjadi siluet putih (v3/ira-*.webp).
+  Hanya referensi, tidak dimuat: skeuos-css (reset global dan font demo bentrok), rough.js (butuh bundle).
+*/
+
+/* Prefiks :is(html,#pv3) menaikkan prioritas melewati aturan lama yang memakai #id, tanpa mengubah markup. */
+/* ---------- Token. Satu sumber cahaya, kiri atas, di semua komponen ---------- */
+html.sk3{
+  --sk-s:#e5edf6;--sk-s1:#f2f7fc;--sk-s2:#d9e4f0;
+  --sk-hi:#ffffff;--sk-lo:#b2c3d6;
+  --sk-tx:#0d2236;--sk-mute:#40566c;
+  --sk-up:7px 7px 16px var(--sk-lo),-6px -6px 14px var(--sk-hi);
+  --sk-up-s:4px 4px 9px var(--sk-lo),-3px -3px 8px var(--sk-hi);
+  --sk-in:inset 4px 4px 9px var(--sk-lo),inset -3px -3px 8px var(--sk-hi);
+  --sk-bevel:inset 1px 1px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(120,145,170,.18);
+  --sk-cvx:linear-gradient(145deg,var(--sk-s1),var(--sk-s2));
+  --sk-ccv:linear-gradient(145deg,var(--sk-s2),var(--sk-s1));
+  --sk-ring:#0b5fb3;
+}
+:root.sk3[data-theme=dark]{
+  --sk-s:#10263b;--sk-s1:#17334d;--sk-s2:#0b1d2f;
+  --sk-hi:#1b3a57;--sk-lo:#040c14;
+  --sk-tx:#eaf3ff;--sk-mute:#a9bfd4;
+  --sk-bevel:inset 1px 1px 0 rgba(255,255,255,.10),inset -1px -1px 0 rgba(0,0,0,.35);
+  --sk-ring:#7cc0ff;
+}
+@media (prefers-color-scheme:dark){
+  :root.sk3:not([data-theme=light]){
+    --sk-s:#10263b;--sk-s1:#17334d;--sk-s2:#0b1d2f;
+    --sk-hi:#1b3a57;--sk-lo:#040c14;
+    --sk-tx:#eaf3ff;--sk-mute:#a9bfd4;
+    --sk-bevel:inset 1px 1px 0 rgba(255,255,255,.10),inset -1px -1px 0 rgba(0,0,0,.35);
+    --sk-ring:#7cc0ff;
+  }
+}
+
+/* ---------- 1. Permukaan raised: kartu akun, statistik, streak, peringkat ---------- */
+:is(html.sk3,#pv3):root:root body :is(.stat,.pa-id,.akh,.lst div,.ak-grid-btn,.lm>button,.sk-cd,.sk-st div,.sk-pc,.stkc,.rk-hd,.rk-me){
+  background:var(--sk-cvx)!important;border:0!important;
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  color:var(--sk-tx);
+}
+:is(html.sk3,#pv3):root:root body :is(.stat,.pa-id,.akh,.lst div,.ak-grid-btn,.lm>button){border-radius:20px!important}
+:is(html.sk3,#pv3):root:root body .stat b{color:var(--ac)}
+:is(html.sk3,#pv3):root:root body :is(.lm>button,.ak-grid-btn):active{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important}
+
+/* ---------- 2. Kontrol bulat: tema dan pengaturan ---------- */
+:is(html.sk3,#pv3):root:root body :is(.tbtn,#akg,.pcb,.bfl button){
+  background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body :is(.tbtn,#akg,.pcb,.bfl button):active{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important}
+
+/* ---------- 3. Bottom nav, lima menu asli. Menu aktif = tekanan ke dalam ---------- */
+:is(html.sk3,#pv3):root:root body nav.bn{
+  background:var(--sk-cvx)!important;border:0!important;
+  box-shadow:0 -2px 0 rgba(255,255,255,.0),6px 6px 16px var(--sk-lo),-5px -5px 14px var(--sk-hi),var(--sk-bevel)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body nav.bn button{color:var(--sk-mute);opacity:1;min-height:44px}
+:is(html.sk3,#pv3):root:root body nav.bn button.on{color:var(--sk-ring)}
+:is(html.sk3,#pv3):root:root body nav.bn .lgp{
+  background:var(--sk-ccv)!important;border:0!important;
+  box-shadow:var(--sk-in)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body nav.bn.lgd .lgp{box-shadow:var(--sk-in)!important;scale:1}
+:is(html.sk3,#pv3):root:root body nav.bn button:focus-visible{outline:3px solid var(--sk-ring);outline-offset:-3px;border-radius:18px}
+
+/* ---------- 4. Dynamic Island dan kontrol musik: permukaan gelap bertekstur ---------- */
+:is(html.sk3,#pv3):root:root body #mzpill{
+  background:linear-gradient(160deg,#1d2733,#0a0f15)!important;border:0!important;color:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.4),inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(0,0,0,.6)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body #mzpill button{
+  background:linear-gradient(145deg,#2a3745,#141b23)!important;color:#fff;border:0!important;
+  box-shadow:3px 3px 7px rgba(0,0,0,.5),-2px -2px 5px rgba(255,255,255,.07),inset 1px 1px 0 rgba(255,255,255,.14)!important;
+}
+:is(html.sk3,#pv3):root:root body #mzpill button:active{box-shadow:inset 2px 2px 6px rgba(0,0,0,.7),inset -1px -1px 3px rgba(255,255,255,.08)!important}
+:is(html.sk3,#pv3):root:root body #mzpill button:focus-visible{outline:3px solid #7cc0ff;outline-offset:2px}
+
+/* ---------- 5. Input: cekung ---------- */
+:is(html.sk3,#pv3):root:root body :is(.search,.lin,.lw input,.fw input,.bsq,.lsh input,.lsh select,.kf select){
+  background:var(--sk-s)!important;border:0!important;color:var(--sk-tx);
+  box-shadow:var(--sk-in)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body :is(.search,.lin,.lw input,.fw input,.bsq,.lsh input,.lsh select,.kf select)::placeholder{color:var(--sk-mute);opacity:1}
+:is(html.sk3,#pv3):root:root body :is(.search,.lin,.lw input,.fw input,.bsq,.lsh input,.lsh select,.kf select):focus-visible{outline:3px solid var(--sk-ring);outline-offset:2px}
+
+/* ---------- 6. Modal dan panel bagikan ---------- */
+:is(html.sk3,#pv3):root:root body :is(.modal .box,.pset-box,#pacShareDialog .pac-share-box){
+  background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);
+  box-shadow:10px 10px 28px var(--sk-lo),-8px -8px 22px var(--sk-hi),var(--sk-bevel)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body #pacShareDialog :is(a,button):not([data-close]){
+  background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);border-radius:14px;
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;
+}
+:is(html.sk3,#pv3):root:root body #pacShareDialog :is(a,button):not([data-close]):active{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important}
+:is(html.sk3,#pv3):root:root body #pacShareDialog .pac-share-preview{background:var(--sk-s)!important;border:0!important;box-shadow:var(--sk-in)!important;color:var(--sk-tx)}
+:is(html.sk3,#pv3):root:root body #pacShareDialog :is(a,button):focus-visible{outline:3px solid var(--sk-ring);outline-offset:2px}
+
+/* ---------- 7. Tombol utama (.btn) dan chip ---------- */
+:is(html.sk3,#pv3):root:root body .btn{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 88%,#fff),color-mix(in srgb,var(--blue) 82%,#000))!important;
+  color:#fff!important;border:0!important;text-shadow:0 1px 1px rgba(0,0,0,.3);
+  box-shadow:5px 5px 12px color-mix(in srgb,var(--sk-lo) 90%,transparent),-4px -4px 10px var(--sk-hi),inset 1px 1px 0 rgba(255,255,255,.4),inset -1px -1px 0 rgba(0,0,0,.2)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body .btn:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.35),inset -2px -2px 6px rgba(255,255,255,.18)!important;transform:translateY(1px)!important}
+:is(html.sk3,#pv3):root:root body .btn:focus-visible{outline:3px solid var(--sk-ring);outline-offset:3px}
+:is(html.sk3,#pv3):root:root body .chip{background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);box-shadow:var(--sk-up-s)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:is(html.sk3,#pv3):root:root body .chip.on{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important;color:var(--sk-ring)!important;-webkit-text-fill-color:currentColor!important}
+:is(html.sk3,#pv3):root:root body .chip:focus-visible{outline:3px solid var(--sk-ring);outline-offset:2px}
+
+/* ---------- 8. Poster ilustratif: banner Highlights ---------- */
+/* Judul dan CTA tetap HTML; gambar, gradient dan teks menyatu dalam satu bidang penuh. */
+html.sk3 .hlb{--pv-tint:#fff;--pv-a:#f2c15a;border:0;box-shadow:0 10px 24px rgba(8,18,36,.28)}
+html.sk3 .hlb[data-slot=renungan]{--pv-img:url(v3/ira-renungan.webp);--pv-a:#f2c86b}
+html.sk3 .hlb[data-slot=literasi]{--pv-img:url(v3/ira-literasi.webp);--pv-a:#8fe3c3}
+html.sk3 .hlb[data-slot=rekomendasi]{--pv-img:url(v3/ira-rekomendasi.webp);--pv-a:#f6c27a}
+html.sk3 .hlb[data-slot=update]{--pv-img:url(v3/ira-update.webp);--pv-a:#c8b8ff}
+/* Midground: siluet IRA di kanan, hanya bila banner memakai ilustrasi bawaan (bukan foto admin). */
+html.sk3 .hlb:not(:has(.hlart img))::before{
+  content:"";position:absolute;z-index:1;right:-4%;bottom:0;width:62%;height:96%;pointer-events:none;
+  background:#fff;opacity:.34;mix-blend-mode:soft-light;
+  -webkit-mask:var(--pv-img) right bottom/contain no-repeat;mask:var(--pv-img) right bottom/contain no-repeat;
+  transition:transform .5s ease;
+}
+/* Foreground: vinyet bawah memberi titik fokus pada judul. */
+html.sk3 .hlb::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(6,12,24,.46),transparent 46%)}
+html.sk3 .hlov{z-index:1}
+html.sk3 .hltx{z-index:2}
+html.sk3 .hlb:hover::before{transform:translateX(-1.5%)}
+/* CTA: tombol tactile, bukan kapsul kaca. */
+html.sk3 .hlcta{
+  background:linear-gradient(145deg,var(--pv-a),color-mix(in srgb,var(--pv-a) 78%,#000));
+  color:#1a1206;border:0;text-shadow:none;text-transform:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:3px 3px 8px rgba(0,0,0,.4),inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(0,0,0,.18);
+  min-height:32px;
+}
+html.sk3 .hlb:active .hlcta{box-shadow:inset 2px 2px 5px rgba(0,0,0,.35)}
+html.sk3 .hlb:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+/* Kontrol carousel ikut gaya raised/inset. */
+html.sk3 .hlp{background:var(--sk-cvx)!important;border:0!important;box-shadow:var(--sk-up-s)!important;color:var(--sk-tx)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sk3 .hldots button.on::after{background:var(--ac);box-shadow:var(--sk-in)}
+
+/* ---------- 9. Hero halaman penuh (Renungan, Literasi, Rekomendasi, Update) ---------- */
+html.sk3 #pxp.px-ren .pxhero,#pxp .pxhero{--pv-a:var(--px)}
+html.sk3 #pxp .pxhero:not(:has(img))::before{
+  content:"";position:absolute;z-index:1;right:-6%;bottom:0;width:70%;height:100%;pointer-events:none;
+  background:#fff;opacity:.4;mix-blend-mode:soft-light;
+  -webkit-mask:var(--pv-img,url(v3/ira-renungan.webp)) right bottom/contain no-repeat;mask:var(--pv-img,url(v3/ira-renungan.webp)) right bottom/contain no-repeat;
+}
+html.sk3 #pxp.px-lit .pxhero{--pv-img:url(v3/ira-literasi.webp)}
+html.sk3 #pxp.px-rec .pxhero{--pv-img:url(v3/ira-rekomendasi.webp)}
+html.sk3 #pxp.px-upd .pxhero{--pv-img:url(v3/ira-update.webp)}
+html.sk3 #pxp .pxbtn,#pxp .pxbar button{background:var(--sk-cvx);border:0;color:var(--sk-tx);box-shadow:var(--sk-up-s)}
+html.sk3 #pxp .pxbtn:active,#pxp .pxbar button:active{background:var(--sk-ccv);box-shadow:var(--sk-in)}
+html.sk3 #pxp .pxbtn.pri{background:linear-gradient(145deg,color-mix(in srgb,var(--px) 85%,#fff),color-mix(in srgb,var(--px) 80%,#000));color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+html.sk3 #pxp .pxbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+html.sk3 #pxp button:focus-visible,#pxp a:focus-visible{outline:3px solid var(--sk-ring);outline-offset:2px}
+
+/* ---------- 10. Gerak: matikan semua bila diminta ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.sk3 .hlb::before{transition:none}html.sk3 .hlb:hover::before{transform:none}
+}
+/* Layar sempit: siluet lebih kecil supaya judul tetap terbaca. */
+@media (max-width:350px){html.sk3 .hlb:not(:has(.hlart img))::before{width:54%}}
+
+/* Kartu profil: aturan lama memakai #lainnya #akc, jadi perlu selektor sekuat itu. */
+:is(html.sk3,#pv3):root:root body #lainnya :is(.pa-id,#akc>*){
+  background:var(--sk-cvx)!important;border:0!important;border-radius:22px!important;
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;color:var(--sk-tx);
+}
+
+/* ---------- Halaman lain: Semua Buku, Riwayat, Detail buku, pengaturan ---------- */
+/* Kartu buku dan baris riwayat: raised. Sampul tetap utuh karena kartu sudah overflow:hidden. */
+:is(html.sk3,#pv3):root:root body :is(.book,.kc,.rcard,.vc,.vbk,.ktile,.rc,.rwc,.bact,.bfoot,.bd-sec,.bd-bi,.bd-chip:not(.bd-st)){
+  background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body :is(.book,.vc,.vbk,.rwc,.bd-bi):active{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important}
+:is(html.sk3,#pv3):root:root body .book:hover{transform:translateY(-3px)!important}
+:is(html.sk3,#pv3):root:root body .book .info h3,:is(html.sk3,#pv3):root:root body .book .info{color:var(--sk-tx)}
+/* Tombol ikon bulat di detail buku dan pembaca. */
+:is(html.sk3,#pv3):root:root body :is(.bd-ic){
+  background:var(--sk-cvx)!important;border:0!important;color:var(--sk-tx);
+  box-shadow:var(--sk-up-s),var(--sk-bevel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:is(html.sk3,#pv3):root:root body .bd-ic:active{background:var(--sk-ccv)!important;box-shadow:var(--sk-in)!important}
+/* Tombol utama detail buku sama dengan .btn. */
+:is(html.sk3,#pv3):root:root body .bd-pri{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 88%,#fff),color-mix(in srgb,var(--blue) 82%,#000))!important;
+  color:#fff!important;border:0!important;text-shadow:0 1px 1px rgba(0,0,0,.3);
+  box-shadow:5px 5px 12px color-mix(in srgb,var(--sk-lo) 90%,transparent),-4px -4px 10px var(--sk-hi),inset 1px 1px 0 rgba(255,255,255,.4),inset -1px -1px 0 rgba(0,0,0,.2)!important;
+}
+:is(html.sk3,#pv3):root:root body .bd-pri:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.35),inset -2px -2px 6px rgba(255,255,255,.18)!important}
+/* Segmen (tema, huruf, dsb): jalur cekung, pilihan aktif timbul. */
+:is(html.sk3,#pv3):root:root body .seg{background:var(--sk-s)!important;border:0!important;box-shadow:var(--sk-in)!important}
+:is(html.sk3,#pv3):root:root body .seg button{color:var(--sk-tx);background:transparent!important;border:0!important;box-shadow:none!important}
+:is(html.sk3,#pv3):root:root body .seg button.on{background:var(--sk-cvx)!important;box-shadow:var(--sk-up-s),var(--sk-bevel)!important;color:var(--sk-ring)!important;-webkit-text-fill-color:currentColor!important}
+:is(html.sk3,#pv3):root:root body :is(.seg button,.bd-ic,.bd-pri,.bd-sec,.book,.vbk):focus-visible{outline:3px solid var(--sk-ring);outline-offset:2px}
