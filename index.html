@@ -1575,10 +1575,7 @@ sync()})()</script>
 <div class="bd" id="bd" role="dialog" aria-modal="true" aria-label="Detail buku"><div class="bd-top"><button type="button" class="bd-ic" id="bdx" aria-label="Kembali"><x-i class=ic-arrowl></x-i></button><button type="button" class="bd-ic" id="bdsh" aria-label="Bagikan"><x-i class=ic-share></x-i></button></div><div class="bd-sc" id="bdsc"><div class="bd-w"><div class="bd-hero"><div class="bd-cv" id="bdcv"></div><div class="bd-ch" id="bdch"></div><h1 class="bd-h" id="bdt"></h1><div class="bd-sb" id="bdsb"></div><div class="bd-mt" id="bdmt"></div><div class="bd-act"><button type="button" class="bd-pri" id="bdgo"></button><div class="bd-row"><button type="button" class="bd-sec" id="bdfv"></button><button type="button" class="bd-sec" id="bdst" hidden><x-i class=ic-skip></x-i> Dari awal</button></div></div></div><p class="bd-ds" id="bdds"></p><section class="bd-cp" id="bdbab" hidden></section></div></div></div>
 <div class="modal" id="m"><div class="box"><button class="x" id="mx"><x-i class=ic-x></x-i></button><div class="big" id="me"></div><h3 id="mt" style="font-size:1.5rem;margin:8px 0"></h3><span class="tag" id="mc"></span><p id="md" style="margin:14px 0 18px"></p><button class="btn" id="mb">Baca Sekarang <x-i class=ic-bible></x-i></button> <button class="btn" id="mb2" style="display:none;background:var(--yellow);margin-top:10px">Dari awal</button></div></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="pac-app-check.js?v=v3-security-monitor1"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="pac-share.js?v=20261209-v3"></script>
 <script>
@@ -2561,7 +2558,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#pfx")){const f=$("pf
 const FBCONF={apiKey:"AIzaSyAhUiU9R4XRC7PnsQWpCfqNYuxTii2XEc8",authDomain:"perpus-pac.firebaseapp.com",projectId:"perpus-pac",appId:"1:857421207675:web:13e910b989edc0774beade"};
 (()=>{
   if(typeof firebase==="undefined"||FBCONF.apiKey.startsWith("ISI"))return;
-  firebase.initializeApp(FBCONF);window.PACAppCheck?.init(firebase);const db=firebase.firestore(),F=firebase.firestore.FieldValue;
+  firebase.initializeApp(FBCONF);const db=firebase.firestore(),F=firebase.firestore.FieldValue;
   try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
   // LOGIN (email / username) + VERIFIKASI DATA SISWA
   {
